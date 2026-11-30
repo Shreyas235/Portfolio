@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 238 240 248;
+  --surface: 255 255 255;
+  --ink: 20 24 56;
+  --muted: 84 90 128;
+  --line: 20 24 56;
+  --violet: 91 75 224;
+  --cyan: 0 140 170;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 13 19 48;
+  --surface: 22 29 69;
+  --ink: 232 235 247;
+  --muted: 160 168 204;
+  --line: 232 235 247;
+  --violet: 139 124 255;
+  --cyan: 79 209 232;
+  color-scheme: dark;
+}
+
+html {
+  background: rgb(var(--bg));
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  overflow-x: clip;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: rgb(var(--violet));
+  color: white;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid rgb(var(--violet));
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.wrap {
+  @apply mx-auto w-full max-w-wrap px-5 sm:px-8;
+}
+
+.display {
+  @apply font-display;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+/* Masked word reveal */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.reveal-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+/* Preloader: skip on repeat visits within a session */
+html.seen #preloader {
+  display: none;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-medium transition-colors duration-300;
+}
+.btn-solid {
+  @apply bg-ink text-bg hover:bg-violet hover:text-white;
+}
+.btn-ghost {
+  @apply border border-line/25 text-ink hover:border-violet hover:text-violet;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none !important;
+  }
+}

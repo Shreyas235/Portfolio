@@ -1,0 +1,181 @@
+// All site text lives here. Edit this file to change content — no component changes needed.
+
+export type SceneKey =
+  | "crm"
+  | "bks"
+  | "music"
+  | "health"
+  | "hotel"
+  | "realestate"
+  | "agro"
+  | "construction";
+
+export const profile = {
+  name: "Shreyas Kowndinya R",
+  firstName: "Shreyas",
+  lastName: "Kowndinya R",
+  initials: "SKR",
+  roles: ["Frontend Developer", "UI/UX Designer"],
+  intro:
+    "I design and build fast, good-looking websites and web apps that people enjoy using.",
+  workflow: {
+    title: "Figma → React",
+    text: "Pixel-perfect in Figma, production-ready in React. One workflow, from layout to launch.",
+  },
+  location: "Mysuru, Karnataka",
+  email: "skowndinya518@gmail.com",
+  phone: "+91 99017 87660",
+  phoneRaw: "919901787660",
+  resume: "/resume.pdf",
+};
+
+export const socials = {
+  linkedin: "https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a",
+  github: "https://github.com/Shreyas235",
+  whatsapp: "https://wa.me/919901787660",
+  instagram: "https://www.instagram.com/", // TODO: add your Instagram profile URL
+  email: "mailto:skowndinya518@gmail.com",
+};
+
+export const about = {
+  status: "Open to internships and entry-level roles",
+  text: "I'm a frontend developer and UI/UX designer who builds responsive, user-friendly websites and web apps. I work with HTML5, CSS3, JavaScript, React.js and WordPress, and design in Figma. I've delivered around 10 client websites, and I enjoy turning ideas into clean, intuitive digital experiences. I'm always learning, sharpening my JavaScript through daily problem solving and going deeper into React and TypeScript. I'm looking for an internship or entry-level role where I can grow with a team and build products people enjoy using.",
+  stats: [
+    { value: 10, suffix: "+", label: "Client websites" },
+    { value: 1, suffix: "+", label: "Year building for clients" },
+    { value: 5, suffix: "", label: "Live sites below" },
+  ],
+};
+
+export const skills = [
+  { group: "Build", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Material UI"] },
+  { group: "Design", items: ["Figma", "UI/UX design", "Responsive layouts"] },
+  { group: "Websites", items: ["WordPress", "Divi Builder", "SEO basics", "Performance"] },
+  {
+    group: "Learning now",
+    items: ["React Hooks", "React Router", "Axios", "Redux Toolkit", "Tailwind CSS", "TypeScript", "Next.js", "Git & GitHub"],
+  },
+];
+
+export const marquee = [
+  ["React", "JavaScript", "Figma", "WordPress", "HTML5", "CSS3"],
+  ["UI/UX", "Responsive", "Material UI", "Divi", "SEO", "Performance"],
+];
+
+export const projects: {
+  name: string;
+  stack: string[];
+  description: string;
+  points?: string[];
+  url?: string;
+  scene: SceneKey;
+}[] = [
+  {
+    name: "Windreamway CRM",
+    stack: ["React", "Material UI", "Node.js", "Express.js"],
+    description:
+      "CRM and membership system: admin dashboards, searchable tables, PDF reports, payments and SMS support.",
+    points: [
+      "Manages customers, promoters, chapters, memberships, payments and lucky draws",
+      "Dashboards with advanced filters, searchable tables, pagination and PDF reports",
+      "Reusable components on a consistent design system",
+    ],
+    url: "https://windreamway.com",
+    scene: "crm",
+  },
+  {
+    name: "BK's Tech Solutions",
+    stack: ["WordPress", "Divi", "HTML", "CSS", "JavaScript"],
+    description:
+      "Company website with clear service pages and call-to-action sections, built for mobile, speed and SEO.",
+    url: "https://bkstechsolutions.com",
+    scene: "bks",
+  },
+  {
+    name: "Music App UI",
+    stack: ["Figma", "UI/UX"],
+    // TODO: edit this description
+    description:
+      "A music player app designed in Figma: library, now-playing and playlist screens with a clean, dark interface.",
+    scene: "music",
+  },
+];
+
+export const liveSites: {
+  industry: string;
+  name: string;
+  description: string;
+  domain: string;
+  scene: SceneKey;
+}[] = [
+  {
+    industry: "Healthcare",
+    name: "Reha Diagnostics",
+    description:
+      "Reha Diagnostics Center is a diagnostic center focused on dependable testing and patient care, with a clean website that helps patients find services and reach the center easily.",
+    domain: "rehadiagnostics.com",
+    scene: "health",
+  },
+  {
+    industry: "Hospitality",
+    name: "Nityotsava Residency",
+    description:
+      "Nityotsava Residency is a hotel and restaurant offering comfortable stays and dining, with a welcoming website that shows the property and makes booking enquiries simple.",
+    domain: "nityotsavaresidency.com",
+    scene: "hotel",
+  },
+  {
+    industry: "Real estate",
+    name: "Ananta Habitat",
+    description:
+      "Ananta Habitat is a builders and developers company creating residential spaces, with a website that presents its projects clearly and builds buyer trust.",
+    domain: "ananthabitat.com",
+    scene: "realestate",
+  },
+  {
+    industry: "Food processing",
+    name: "Vegwings Agro Pvt. Ltd.",
+    description:
+      "Vegwings Agro prepares fresh vegetables and fruits, cutting, processing and packing them with strict hygiene. The website presents the company and its products.",
+    domain: "vegwingsagro.com",
+    scene: "agro",
+  },
+  {
+    industry: "Construction",
+    name: "Raksha Engineers",
+    description:
+      "Raksha Engineers is a development and construction company, with a professional website that showcases its work and makes it easy for clients to get in touch.",
+    domain: "rakshaengineers.com",
+    scene: "construction",
+  },
+];
+
+export const experience = [
+  {
+    role: "Frontend Web Developer",
+    company: "BK'S Tech Solutions",
+    period: "Apr 2025 – Present",
+    type: "Full-time",
+    points: [
+      "Build responsive websites, landing pages and web applications using HTML5, CSS3, JavaScript, React.js and WordPress (Divi Builder).",
+      "Built around 10 client websites, mostly in WordPress, extended with custom HTML, CSS and JavaScript.",
+      "Design UI/UX for web applications in Figma and build the designs in code, from layout to final interface.",
+      "Work directly with clients to turn business requirements into user-friendly, visually appealing interfaces.",
+      "Apply SEO best practices, performance optimization and mobile-first design so sites work well on every device.",
+      "Collaborate with the development team to deliver scalable web solutions.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    degree: "BSc in Computer Science",
+    school: "NIE First Grade College, Mysuru",
+    period: "2020 – 2025",
+  },
+];
+
+export const contact = {
+  heading: "Let's build something",
+  text: "Open to frontend internships and entry-level roles in Bengaluru and Mysuru.",
+};
