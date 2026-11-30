@@ -6,7 +6,7 @@ Next.js 15 + TypeScript + Tailwind, GSAP ScrollTrigger + Lenis smooth scroll, Th
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:5173
 npm run build    # static export into /out
 ```
 
@@ -34,4 +34,4 @@ Reduced-motion users get a calm static version automatically. Scenes pause when 
 ## Deploy to Vercel
 
 Push to GitHub and import the repo at vercel.com/new (framework: Next.js, no settings needed), or run `npx vercel`.
-After deploying, set `metadataBase` in `src/app/layout.tsx` to your domain so link previews use the right image URL.
+`metadataBase` (used for link-preview image URLs) comes from `NEXT_PUBLIC_SITE_URL` if set, otherwise Vercel's production domain, otherwise `http://localhost:5173`. Set `NEXT_PUBLIC_SITE_URL` when using a custom domain.
