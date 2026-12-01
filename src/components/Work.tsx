@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { projects } from "@/data/content";
 import RevealText from "./RevealText";
@@ -74,7 +75,7 @@ export default function Work() {
                 <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[0.9rem] text-muted">
                   {p.stack.map((s) => <li key={s}>{s}</li>)}
                 </ul>
-                <h3 className="display mt-3 text-3xl font-semibold sm:text-5xl">{p.name}</h3>
+                <h3 className="display mt-3 text-3xl font-semibold sm:text-5xl"><span className="grad">{p.name}</span></h3>
                 <p className="mt-4 text-lg text-muted">{p.description}</p>
                 {p.points && (
                   <ul className="mt-4 space-y-2 text-[0.98rem]">
@@ -83,11 +84,18 @@ export default function Work() {
                     ))}
                   </ul>
                 )}
-                {p.url && (
-                  <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-ghost mt-6">
-                    Visit live site <span aria-hidden="true">↗</span>
-                  </a>
-                )}
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {p.caseStudy && (
+                    <Link href={`/work/${p.slug}`} className="btn btn-solid">
+                      Read case study
+                    </Link>
+                  )}
+                  {p.url && (
+                    <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                      Visit live site <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}

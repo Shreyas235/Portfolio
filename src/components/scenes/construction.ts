@@ -24,7 +24,7 @@ export const construction: Draw = (ctx, w, h, t, p) => {
   const cur = lt / 1.8 - Math.floor(lt / 1.8);
 
   ctx.globalAlpha = fade;
-  ctx.strokeStyle = p.dark ? "#9fe8f5" : "#0b6f8a";
+  ctx.strokeStyle = p.dark ? "#a5ecff" : "#0b6f8a";
   ctx.lineWidth = 2;
   ctx.shadowColor = p.b;
   ctx.shadowBlur = p.dark ? 8 : 0;

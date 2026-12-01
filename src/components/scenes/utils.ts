@@ -8,8 +8,8 @@ export type Draw = (ctx: CanvasRenderingContext2D, w: number, h: number, t: numb
 
 export const palette = (dark: boolean): Pal =>
   dark
-    ? { dark, bg0: "#070b22", bg1: "#1b2160", fg: "#e8ebf7", dim: "rgba(232,235,247,.55)", faint: "rgba(232,235,247,.12)", a: "#8B7CFF", b: "#4FD1E8", warm: "#ffb46b", panel: "rgba(22,29,69,.92)" }
-    : { dark, bg0: "#cfd5f0", bg1: "#f8f9fe", fg: "#141838", dim: "rgba(20,24,56,.55)", faint: "rgba(20,24,56,.12)", a: "#5B4BE0", b: "#0b8fae", warm: "#e07b2a", panel: "rgba(255,255,255,.95)" };
+    ? { dark, bg0: "#07081a", bg1: "#1d1f4d", fg: "#eef0ff", dim: "rgba(238,240,255,.55)", faint: "rgba(238,240,255,.12)", a: "#7C6CFF", b: "#35D6FF", warm: "#ffb46b", panel: "rgba(20,21,43,.92)" }
+    : { dark, bg0: "#d6d9f5", bg1: "#ffffff", fg: "#14152b", dim: "rgba(20,21,43,.55)", faint: "rgba(20,21,43,.12)", a: "#7C6CFF", b: "#1FB6E0", warm: "#e07b2a", panel: "rgba(255,255,255,.95)" };
 
 /** Cinematic backdrop: radial light + vignette */
 export function backdrop(ctx: CanvasRenderingContext2D, w: number, h: number, p: Pal, cx = 0.5, cy = 0.35) {

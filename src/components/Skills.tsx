@@ -45,14 +45,14 @@ export default function Skills() {
         <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((s) => (
             <div key={s.group} className="skill-group">
-              <h3 className="font-display text-lg font-semibold">{s.group}</h3>
+              <h3 className="font-display text-lg font-semibold"><span className="grad">{s.group}</span></h3>
               <span className="skill-rule mt-4 block h-px origin-left bg-line/20" />
               <ul className="mt-5 flex flex-wrap gap-2">
                 {s.items.map((it) => (
                   <li
                     key={it}
                     className={`skill-item inline-flex items-center gap-2 rounded-full border py-1 pl-1.5 pr-3.5 text-[0.95rem] transition-colors hover:border-violet hover:text-violet ${
-                      s.group === "Learning now" ? "border-dashed border-line/30 text-muted" : "border-line/20"
+                      s.group === "Learning now" ? "glass !border-dashed text-muted" : "glass"
                     }`}
                   >
                     <SkillIcon name={it} />

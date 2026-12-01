@@ -91,7 +91,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="hero-fade max-w-xs border-l border-violet/60 pl-5">
-            <p className="font-display text-base font-semibold">{profile.workflow.title}</p>
+            <p className="font-display text-base font-semibold"><span className="grad">{profile.workflow.title}</span></p>
             <p className="mt-1 text-[0.95rem] text-muted">{profile.workflow.text}</p>
           </div>
         </div>

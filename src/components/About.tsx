@@ -43,7 +43,7 @@ export default function About() {
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <RevealText text="About me" className="display text-5xl font-semibold sm:text-7xl" />
-          <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-line/15 px-4 py-2 text-[0.95rem]">
+          <p className="glass mt-8 inline-flex items-center gap-3 rounded-full px-4 py-2 text-[0.95rem]">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan" />
@@ -63,7 +63,7 @@ export default function About() {
                 <dt className="mt-2 text-[0.95rem] text-muted">{s.label}</dt>
                 <dd className="display text-4xl font-semibold sm:text-6xl">
                   <span data-count={s.value}>{s.value}</span>
-                  <span className="text-violet">{s.suffix}</span>
+                  <span className="grad">{s.suffix}</span>
                 </dd>
               </div>
             ))}

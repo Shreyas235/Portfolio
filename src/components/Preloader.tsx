@@ -10,7 +10,10 @@ export default function Preloader() {
 
   useGSAP(
     () => {
-      const seen = document.documentElement.classList.contains("seen");
+      let seen = document.documentElement.classList.contains("seen");
+      try {
+        seen = seen || !!sessionStorage.getItem("skr-intro");
+      } catch {}
       if (seen || prefersReducedMotion()) {
         if (root.current) root.current.style.display = "none";
         markIntroDone();

@@ -5,10 +5,10 @@ import ThemeToggle from "./ThemeToggle";
 import { profile } from "@/data/content";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#work", label: "Work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#work", label: "Work" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Nav() {
@@ -39,7 +39,7 @@ export default function Nav() {
           scrolled ? "backdrop-blur-md" : ""
         }`}
       >
-        <a href="#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
+        <a href="/#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
           {profile.initials}
         </a>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

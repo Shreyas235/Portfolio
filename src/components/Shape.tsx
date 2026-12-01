@@ -81,8 +81,8 @@ function Blob({ dark, still }: { dark: boolean; still: boolean }) {
     if (wire.current) wire.current.opacity = (1 - pose.morph) * 0.9 * pose.dim + 0.06 * pose.dim;
   });
 
-  const violet = dark ? "#8B7CFF" : "#5B4BE0";
-  const cyan = dark ? "#4FD1E8" : "#0b8fae";
+  const violet = "#7C6CFF";
+  const cyan = dark ? "#35D6FF" : "#1FB6E0";
 
   return (
     <group ref={group}>
@@ -144,13 +144,13 @@ export default function Shape() {
         <directionalLight position={[3, 4, 5]} intensity={dark ? 1.4 : 1.8} />
         <Environment resolution={256}>
           <Lightformer form="rect" intensity={3} position={[0, 4, -6]} scale={[10, 2, 1]} color="#ffffff" />
-          <Lightformer form="rect" intensity={4} position={[-5, 0, 2]} scale={[2, 8, 1]} color={dark ? "#4FD1E8" : "#9fe8f5"} />
-          <Lightformer form="rect" intensity={4} position={[5, 0, 2]} scale={[2, 8, 1]} color={dark ? "#8B7CFF" : "#c2b9ff"} />
+          <Lightformer form="rect" intensity={4} position={[-5, 0, 2]} scale={[2, 8, 1]} color={dark ? "#35D6FF" : "#a5ecff"} />
+          <Lightformer form="rect" intensity={4} position={[5, 0, 2]} scale={[2, 8, 1]} color={dark ? "#7C6CFF" : "#c6bdff"} />
           <Lightformer form="ring" intensity={2} position={[0, -3, 4]} scale={3} color="#ffffff" />
         </Environment>
         <Blob dark={dark} still={still} />
         {!still && (
-          <Sparkles count={70} scale={[12, 8, 4]} size={2.2} speed={0.25} opacity={dark ? 0.5 : 0.35} color={dark ? "#4FD1E8" : "#5B4BE0"} />
+          <Sparkles count={70} scale={[12, 8, 4]} size={2.2} speed={0.25} opacity={dark ? 0.5 : 0.35} color={dark ? "#35D6FF" : "#7C6CFF"} />
         )}
       </Canvas>
     </div>

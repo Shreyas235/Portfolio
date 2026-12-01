@@ -3,24 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --bg: 238 240 248;
+  /* Light theme — from the original portfolio: white page, #14152B text */
+  --bg: 255 255 255;
   --surface: 255 255 255;
-  --ink: 20 24 56;
-  --muted: 84 90 128;
-  --line: 20 24 56;
-  --violet: 91 75 224;
-  --cyan: 0 140 170;
+  --ink: 20 21 43;
+  --muted: 88 92 138;
+  --line: 20 21 43;
+  --violet: 124 108 255; /* #7C6CFF */
+  --cyan: 53 214 255; /* #35D6FF */
   color-scheme: light;
 }
 
 .dark {
-  --bg: 13 19 48;
-  --surface: 22 29 69;
-  --ink: 232 235 247;
-  --muted: 160 168 204;
-  --line: 232 235 247;
-  --violet: 139 124 255;
-  --cyan: 79 209 232;
+  /* Dark theme — from the original portfolio (#0E0F22 / #EEF0FF / #9A9DC2) */
+  --bg: 14 15 34;
+  --surface: 20 21 43;
+  --ink: 238 240 255;
+  --muted: 154 157 194;
+  --line: 238 240 255;
+  --violet: 124 108 255; /* #7C6CFF */
+  --cyan: 53 214 255; /* #35D6FF */
   color-scheme: dark;
 }
 
@@ -99,6 +101,27 @@ html.lenis body {
 /* Preloader: skip on repeat visits within a session */
 html.seen #preloader {
   display: none;
+}
+
+/* Frosted glass surface, as the original portfolio's .card (in a layer so hover utilities still win) */
+@layer components {
+  .glass {
+    background: rgb(255 255 255 / 0.7);
+    border: 1px solid rgb(var(--line) / 0.12);
+    backdrop-filter: blur(14px);
+  }
+  :is(.dark) .glass {
+    background: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.14);
+  }
+}
+
+/* Violet → cyan gradient text, the original portfolio's signature */
+.grad {
+  background: linear-gradient(90deg, rgb(var(--violet)), rgb(var(--cyan)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .btn {

@@ -55,11 +55,11 @@ export default function LiveSites() {
                 onMouseEnter={() => setActive(i)}
               >
                 <p className="text-[0.95rem] text-muted">{s.industry}</p>
-                <h3 className="display mt-2 text-2xl font-semibold sm:text-4xl">{s.name}</h3>
+                <h3 className="display mt-2 text-2xl font-semibold sm:text-4xl"><span className="grad">{s.name}</span></h3>
                 <div className="mt-5 aspect-[16/10] overflow-hidden rounded-2xl lg:hidden">
                   <SceneCanvas scene={s.scene} label={`Animated illustration for ${s.name}`} />
                 </div>
-                <p className="mt-4 max-w-lg text-muted">{s.description}</p>
+                <p className={`mt-4 max-w-lg transition-colors duration-500 ${i === active ? "text-muted lg:text-ink" : "text-muted"}`}>{s.description}</p>
                 <a
                   href={`https://${s.domain}`}
                   target="_blank"
@@ -74,7 +74,7 @@ export default function LiveSites() {
 
           <div className="hidden lg:block">
             <div className="sticky top-[15vh]">
-              <div className="overflow-hidden rounded-3xl border border-line/15 bg-surface/40 p-2 shadow-2xl shadow-black/20 backdrop-blur">
+              <div className="glass overflow-hidden rounded-3xl p-2 shadow-2xl shadow-violet/20">
                 <div className="flex items-center gap-2 px-3 py-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#ff6b6b]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#ffc857]" />

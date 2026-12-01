@@ -33,7 +33,7 @@ export const socials = {
   linkedin: "https://www.linkedin.com/in/shreyas-kowndinya-r-89811528a",
   github: "https://github.com/Shreyas235",
   whatsapp: "https://wa.me/919901787660",
-  instagram: "https://www.instagram.com/", // TODO: add your Instagram profile URL
+  instagram: "https://www.instagram.com/_shreyas_kowndinya_",
   email: "mailto:skowndinya518@gmail.com",
 };
 
@@ -43,7 +43,7 @@ export const about = {
   stats: [
     { value: 10, suffix: "+", label: "Client websites" },
     { value: 1, suffix: "+", label: "Year building for clients" },
-    { value: 5, suffix: "", label: "Live sites below" },
+    { value: 5, suffix: "+", label: "Live sites" },
   ],
 };
 
@@ -62,15 +62,38 @@ export const marquee = [
   ["UI/UX", "Responsive", "Material UI", "Divi", "SEO", "Performance"],
 ];
 
-export const projects: {
+/**
+ * A case study turns a project into its own page at /work/<slug>.
+ * Add `caseStudy` to any project below and the page is generated automatically.
+ * Sections, screenshots, results and learnings are optional — leave them out and they are not shown.
+ */
+export type CaseStudy = {
+  summary: string;
+  role: string;
+  timeline: string;
+  team?: string;
+  sections: { title: string; body: string[] }[];
+  /** Screenshots: put files in /public/case-studies/<slug>/ and list them here */
+  images?: { src: string; alt: string; caption?: string }[];
+  /** Real numbers only, e.g. { value: "40%", label: "faster report generation" } */
+  results?: { value: string; label: string }[];
+  learnings?: string[];
+};
+
+export type Project = {
+  slug: string;
   name: string;
   stack: string[];
   description: string;
   points?: string[];
   url?: string;
   scene: SceneKey;
-}[] = [
+  caseStudy?: CaseStudy;
+};
+
+export const projects: Project[] = [
   {
+    slug: "windreamway-crm",
     name: "Windreamway CRM",
     stack: ["React", "Material UI", "Node.js", "Express.js"],
     description:
@@ -82,8 +105,42 @@ export const projects: {
     ],
     url: "https://windreamway.com",
     scene: "crm",
+    caseStudy: {
+      summary:
+        "A CRM and membership management system for Windreamway. Admins manage customers, promoters, chapters, memberships, payments and lucky draws from one dashboard, with searchable tables and PDF reports.",
+      role: "Frontend developer",
+      timeline: "Completed, live",
+      team: "Me on the frontend, working with the backend team",
+      sections: [
+        {
+          title: "The brief",
+          body: [
+            "Windreamway needed one place to run their membership business: customers, promoters, chapters, memberships, payments and lucky draw operations, all handled by admins day to day.",
+          ],
+        },
+        {
+          title: "What I built",
+          body: [
+            "A responsive CRM frontend in React and Material UI, with admin dashboards for every part of the business.",
+            "Data tables with advanced filtering, search and pagination, so admins can find any member or payment quickly, plus PDF report generation for exports.",
+            "A role-based membership system with payment tracking, SMS notification support and admin controls.",
+          ],
+        },
+        {
+          title: "How I approached it",
+          body: [
+            "I built a set of reusable components on a consistent design system, so every new screen looks and behaves the same and the app stays easy to maintain as it grows.",
+            "I worked closely with the backend team to integrate the APIs, authentication and business workflows, turning each workflow into screens admins can follow without training.",
+          ],
+        },
+      ],
+      // images: [{ src: "/case-studies/windreamway-crm/dashboard.png", alt: "Admin dashboard", caption: "The main dashboard" }],
+      // results: [{ value: "1,200+", label: "members managed" }],
+      // learnings: ["What you learned building this"],
+    },
   },
   {
+    slug: "bks-tech-solutions",
     name: "BK's Tech Solutions",
     stack: ["WordPress", "Divi", "HTML", "CSS", "JavaScript"],
     description:
@@ -92,6 +149,7 @@ export const projects: {
     scene: "bks",
   },
   {
+    slug: "music-app-ui",
     name: "Music App UI",
     stack: ["Figma", "UI/UX"],
     // TODO: edit this description

@@ -41,7 +41,7 @@ export default function Experience() {
               <span className="timeline-line absolute left-0 top-2 h-[calc(100%-0.5rem)] w-px origin-top bg-violet" />
               <span className="absolute -left-[5px] top-1.5 h-[11px] w-[11px] rounded-full border-2 border-violet bg-bg" />
               <p className="text-[0.95rem] text-muted">{e.period}, {e.type}</p>
-              <h3 className="display mt-2 text-2xl font-semibold sm:text-3xl">{e.role}</h3>
+              <h3 className="display mt-2 text-2xl font-semibold sm:text-3xl"><span className="grad">{e.role}</span></h3>
               <p className="mt-1 text-lg text-violet">{e.company}</p>
               <ul className="mt-6 space-y-3">
                 {e.points.map((pt) => (
@@ -57,7 +57,7 @@ export default function Experience() {
               <span className="timeline-line absolute left-0 top-2 h-[calc(100%-0.5rem)] w-px origin-top bg-cyan" />
               <span className="absolute -left-[5px] top-1.5 h-[11px] w-[11px] rounded-full border-2 border-cyan bg-bg" />
               <p className="timeline-item text-[0.95rem] text-muted">{ed.period}</p>
-              <p className="timeline-item mt-1 text-xl font-medium">{ed.degree}</p>
+              <p className="timeline-item mt-1 font-display text-xl font-semibold sm:text-2xl"><span className="grad">{ed.degree}</span></p>
               <p className="timeline-item text-muted">{ed.school}</p>
             </div>
           ))}

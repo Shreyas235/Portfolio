@@ -154,7 +154,7 @@ export const crm: Draw = (ctx, w, h, t, p) => {
     ctx.globalAlpha = fade * a;
     ctx.shadowColor = "rgba(0,0,0,.35)";
     ctx.shadowBlur = 24;
-    ctx.fillStyle = p.dark ? "#232b66" : "#ffffff";
+    ctx.fillStyle = p.dark ? "#22244f" : "#ffffff";
     rr(ctx, tx, ty, tw, th, 10);
     ctx.fill();
     ctx.shadowBlur = 0;
