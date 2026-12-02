@@ -192,3 +192,58 @@ html.lenis body {
 .social-github { --brand: #181717; }
 /* GitHub's black mark would vanish on the dark page, so it flips to white with a black icon */
 .dark .social-github { --brand: #ffffff; --brand-ink: #181717; }
+
+/* Resume button in the nav: animated gradient border, glow, light sweep and a bouncing arrow on hover */
+@property --resume-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.btn-resume {
+  @apply relative isolate inline-flex items-center gap-2 overflow-hidden rounded-full px-4 py-2 text-[0.95rem] font-semibold text-white;
+  background:
+    linear-gradient(110deg, rgb(var(--violet)), #5b8cff 55%, rgb(var(--cyan))) padding-box,
+    conic-gradient(from var(--resume-angle), rgb(var(--cyan)), rgb(var(--violet)), #ffffff, rgb(var(--cyan))) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 6px 22px -6px rgb(var(--violet) / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  animation: resume-spin 4s linear infinite;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+/* Light sweep */
+.btn-resume::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.btn-resume:hover,
+.btn-resume:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -6px rgb(var(--cyan) / 0.7), 0 0 0 4px rgb(var(--violet) / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+.btn-resume:hover::after,
+.btn-resume:focus-visible::after {
+  transform: translateX(120%);
+}
+.btn-resume:hover .resume-icon,
+.btn-resume:focus-visible .resume-icon {
+  animation: resume-bounce 0.8s ease-in-out infinite;
+}
+@keyframes resume-spin {
+  to {
+    --resume-angle: 360deg;
+  }
+}
+@keyframes resume-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-resume,
+  .btn-resume:hover .resume-icon {
+    animation: none;
+  }
+}

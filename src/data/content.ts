@@ -26,7 +26,8 @@ export const profile = {
   email: "skowndinya518@gmail.com",
   phone: "+91 99017 87660",
   phoneRaw: "919901787660",
-  resume: "/resume.pdf",
+  // The file in /public. Spaces in the file name are written as %20 in the link.
+  resume: "/Shreyas_Kowndinya%20Resume.pdf",
   /** Shows the "Available for work" badge in the nav and hero. Set to false when you're not looking. */
   available: true,
   availableLabel: "Available for work",

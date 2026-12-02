@@ -23,7 +23,7 @@ const pageLinks = [
 
 function DownloadIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="resume-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
     </svg>
   );
@@ -84,15 +84,15 @@ export default function Nav() {
               <span className={underline(isActive(l.href))} />
             </Link>
           ))}
-          <a href={profile.resume} download className="btn btn-solid !px-4 !py-2">
-            <DownloadIcon /> Resume
+          <a href={profile.resume} download className="btn-resume">
+            <DownloadIcon /> <span>Resume</span>
           </a>
           <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <a href={profile.resume} download className="btn btn-solid !px-4 !py-2" aria-label="Download resume">
-            <DownloadIcon /> Resume
+          <a href={profile.resume} download className="btn-resume" aria-label="Download resume">
+            <DownloadIcon /> <span>Resume</span>
           </a>
           <ThemeToggle />
           <button
