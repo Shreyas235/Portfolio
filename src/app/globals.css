@@ -150,3 +150,37 @@ html.seen #preloader {
     display: none !important;
   }
 }
+
+/* Social icon buttons: fill with the brand's own colour on hover */
+.social {
+  @apply relative isolate grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-line/20 transition-[color,border-color,transform] duration-300;
+}
+.social::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand);
+  opacity: 0;
+  transform: scale(0.4);
+  border-radius: inherit;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.social:hover,
+.social:focus-visible {
+  color: var(--brand-ink, #fff);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+.social:hover::before,
+.social:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.social-whatsapp { --brand: #25d366; }
+.social-instagram { --brand: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.social-email { --brand: #ea4335; }
+.social-linkedin { --brand: #0a66c2; }
+.social-github { --brand: #181717; }
+/* GitHub's black mark would vanish on the dark page, so it flips to white with a black icon */
+.dark .social-github { --brand: #ffffff; --brand-ink: #181717; }

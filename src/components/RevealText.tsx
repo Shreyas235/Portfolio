@@ -10,12 +10,15 @@ export default function RevealText({
   className = "",
   delay = 0,
   immediate = false,
+  gradient = [],
 }: {
   text: string;
   as?: ElementType;
   className?: string;
   delay?: number;
   immediate?: boolean;
+  /** Words to show in the violet → cyan gradient, e.g. ["something"] */
+  gradient?: string[];
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -39,7 +42,7 @@ export default function RevealText({
     <Tag ref={ref} className={className} aria-label={text}>
       {text.split(" ").map((w, i) => (
         <span key={i} aria-hidden="true" className="reveal-mask">
-          <span className="reveal-word">{w}</span>
+          <span className={`reveal-word${gradient.includes(w) ? " grad" : ""}`}>{w}</span>
           {" "}
         </span>
       ))}

@@ -5,6 +5,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
 import { profile, socials } from "@/data/content";
 import Magnetic from "./Magnetic";
+import AvailableBadge from "./AvailableBadge";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 
 function RotatingRole() {
@@ -67,6 +68,9 @@ export default function Hero() {
   return (
     <section id="top" ref={root} className="relative z-10 flex min-h-[100svh] flex-col justify-end pb-14 pt-28 sm:justify-center sm:pb-10">
       <div className="wrap">
+        {profile.available && (
+          <div className="hero-fade mb-6"><AvailableBadge /></div>
+        )}
         <p className="hero-fade mb-4 text-muted">Hi, I&apos;m</p>
         <h1 className="hero-name display font-semibold text-[11.2vw] sm:text-[10vw] lg:text-[8.2rem]" aria-label={profile.name}>
           {[profile.firstName, profile.lastName].map((w) => (
@@ -85,8 +89,8 @@ export default function Hero() {
               <Magnetic><a href="#contact" className="btn btn-ghost">Contact me</a></Magnetic>
               <Magnetic><a href={profile.resume} download className="btn btn-ghost">Download resume</a></Magnetic>
               <span className="ml-1 flex gap-2">
-                <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-full border border-line/20 transition-colors hover:border-violet hover:text-violet"><LinkedInIcon /></a>
-                <a href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-11 w-11 place-items-center rounded-full border border-line/20 transition-colors hover:border-violet hover:text-violet"><GitHubIcon /></a>
+                <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="social social-linkedin"><LinkedInIcon /></a>
+                <a href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="social social-github"><GitHubIcon /></a>
               </span>
             </div>
           </div>

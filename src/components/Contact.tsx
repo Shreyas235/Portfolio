@@ -3,6 +3,7 @@
 import { contact, profile, socials } from "@/data/content";
 import RevealText from "./RevealText";
 import Magnetic from "./Magnetic";
+import ContactForm from "./ContactForm";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "./Icons";
 
 const links = [
@@ -17,28 +18,33 @@ export default function Contact() {
   return (
     <section id="contact" className="relative z-10 flex min-h-[100svh] flex-col justify-between pt-32">
       <div className="wrap">
-        <RevealText text={contact.heading} className="display max-w-5xl text-[13vw] font-semibold sm:text-[9vw] lg:text-[8.5rem]" />
+        <RevealText text={contact.heading} gradient={contact.headingGradient} className="display max-w-5xl text-[13vw] font-semibold sm:text-[9vw] lg:text-[8.5rem]" />
         <p className="mt-8 max-w-xl text-xl text-muted">{contact.text}</p>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:max-w-3xl">
+        <div className="mt-14 grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
-            <p className="text-[0.95rem] text-muted">Email</p>
-            <a href={socials.email} className="mt-1 block break-all text-xl font-medium underline-offset-4 hover:text-violet hover:underline sm:text-2xl">
-              {profile.email}
-            </a>
-          </div>
-          <div>
-            <p className="text-[0.95rem] text-muted">Phone</p>
-            <a href={`tel:+${profile.phoneRaw}`} className="mt-1 block text-xl font-medium underline-offset-4 hover:text-violet hover:underline sm:text-2xl">
-              {profile.phone}
-            </a>
-          </div>
-        </div>
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <div>
+                <p className="text-[0.95rem] text-muted">Email</p>
+                <a href={socials.email} className="mt-1 block break-all text-xl font-medium underline-offset-4 hover:text-violet hover:underline sm:text-2xl">
+                  {profile.email}
+                </a>
+              </div>
+              <div>
+                <p className="text-[0.95rem] text-muted">Phone</p>
+                <a href={`tel:+${profile.phoneRaw}`} className="mt-1 block text-xl font-medium underline-offset-4 hover:text-violet hover:underline sm:text-2xl">
+                  {profile.phone}
+                </a>
+              </div>
+            </div>
 
-        <div className="mt-12 flex flex-wrap items-center gap-3">
-          <Magnetic><a href={socials.whatsapp} target="_blank" rel="noreferrer" className="btn btn-solid"><WhatsAppIcon /> Send on WhatsApp</a></Magnetic>
-          <Magnetic><a href={socials.email} className="btn btn-ghost"><MailIcon /> Send an email</a></Magnetic>
-          <Magnetic><a href={profile.resume} download className="btn btn-ghost">Download resume</a></Magnetic>
+            <div className="mt-12 flex flex-wrap items-center gap-3">
+              <Magnetic><a href={socials.whatsapp} target="_blank" rel="noreferrer" className="btn btn-solid"><WhatsAppIcon /> Send on WhatsApp</a></Magnetic>
+              <Magnetic><a href={socials.email} className="btn btn-ghost"><MailIcon /> Send an email</a></Magnetic>
+              <Magnetic><a href={profile.resume} download className="btn btn-ghost">Download resume</a></Magnetic>
+            </div>
+          </div>
+          <ContactForm />
         </div>
       </div>
 
@@ -51,7 +57,7 @@ export default function Contact() {
                 target={href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noreferrer"
                 aria-label={label}
-                className="grid h-11 w-11 place-items-center rounded-full border border-line/20 transition-colors hover:border-violet hover:text-violet"
+                className={`social social-${label.toLowerCase()}`}
               >
                 <Icon />
               </a>

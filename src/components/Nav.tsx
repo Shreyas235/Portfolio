@@ -1,20 +1,39 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import AvailableBadge from "./AvailableBadge";
 import { profile } from "@/data/content";
+import { publishedNotes } from "@/data/notes";
 
-const links = [
+const sectionLinks = [
   { href: "/#about", label: "About" },
   { href: "/#work", label: "Work" },
   { href: "/#experience", label: "Experience" },
   { href: "/#contact", label: "Contact" },
 ];
 
+// Separate pages. Notes only appears once at least one note is published.
+const pageLinks = [
+  { href: "/lab", label: "Lab" },
+  ...(publishedNotes.length ? [{ href: "/notes", label: "Notes" }] : []),
+];
+
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
+    </svg>
+  );
+}
+
 export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     let last = window.scrollY;
@@ -28,6 +47,14 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const linkClass = (active: boolean) =>
+    `group relative text-[0.95rem] transition-colors hover:text-ink ${active ? "text-ink" : "text-muted"}`;
+  const underline = (active: boolean) =>
+    `absolute -bottom-1 left-0 h-px w-full bg-violet transition-transform duration-300 ${
+      active ? "scale-x-100" : "origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100"
+    }`;
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ${
@@ -35,23 +62,40 @@ export default function Nav() {
       }`}
     >
       <div
-        className={`wrap flex items-center justify-between py-4 transition-all duration-500 ${
+        className={`wrap flex items-center justify-between gap-4 py-4 transition-all duration-500 ${
           scrolled ? "backdrop-blur-md" : ""
         }`}
       >
-        <a href="/#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
-          {profile.initials}
-        </a>
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="group relative text-[0.95rem] text-muted transition-colors hover:text-ink">
+        <div className="flex items-center gap-4">
+          <a href="/#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
+            {profile.initials}
+          </a>
+          <AvailableBadge className="hidden xl:inline-flex" />
+        </div>
+
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+          {sectionLinks.map((l) => (
+            <a key={l.href} href={l.href} className={linkClass(false)}>
               {l.label}
-              <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-violet transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100" />
+              <span className={underline(false)} />
             </a>
           ))}
+          {pageLinks.map((l) => (
+            <Link key={l.href} href={l.href} className={linkClass(isActive(l.href))} aria-current={isActive(l.href) ? "page" : undefined}>
+              {l.label}
+              <span className={underline(isActive(l.href))} />
+            </Link>
+          ))}
+          <a href={profile.resume} download className="btn btn-solid !px-4 !py-2">
+            <DownloadIcon /> Resume
+          </a>
           <ThemeToggle />
         </nav>
-        <div className="flex items-center gap-3 md:hidden">
+
+        <div className="flex items-center gap-2 md:hidden">
+          <a href={profile.resume} download className="btn btn-solid !px-4 !py-2" aria-label="Download resume">
+            <DownloadIcon /> Resume
+          </a>
           <ThemeToggle />
           <button
             type="button"
@@ -68,17 +112,24 @@ export default function Nav() {
           </button>
         </div>
       </div>
+
       <nav
         id="mobile-menu"
         aria-label="Mobile"
-        className={`md:hidden overflow-hidden bg-bg transition-[max-height] duration-500 ${open ? "max-h-80" : "max-h-0"}`}
+        className={`md:hidden overflow-hidden bg-bg transition-[max-height] duration-500 ${open ? "max-h-[32rem]" : "max-h-0"}`}
       >
         <div className="wrap flex flex-col gap-1 pb-6">
-          {links.map((l) => (
+          {sectionLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-2 text-3xl">
               {l.label}
             </a>
           ))}
+          {pageLinks.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-2 text-3xl">
+              {l.label}
+            </Link>
+          ))}
+          <AvailableBadge className="mt-4 self-start" />
         </div>
       </nav>
     </header>

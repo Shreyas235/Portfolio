@@ -33,7 +33,7 @@ export default function Cursor() {
       <div ref={dot} className="cursor pointer-events-none fixed left-0 top-0 z-[90] h-1.5 w-1.5 rounded-full bg-violet opacity-0" />
       <div
         ref={ring}
-        className="cursor pointer-events-none fixed left-0 top-0 z-[90] h-9 w-9 rounded-full border border-violet/60 opacity-0 transition-[width,height,background-color] duration-300 [&.is-active]:h-16 [&.is-active]:w-16 [&.is-active]:bg-violet/10"
+        className="cursor pointer-events-none fixed left-0 top-0 z-[90] h-9 w-9 rounded-full border-[1.5px] border-violet/90 opacity-0 transition-[width,height,background-color] duration-300 [&.is-active]:h-16 [&.is-active]:w-16 [&.is-active]:bg-violet/20"
       />
     </>
   );

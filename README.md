@@ -50,3 +50,22 @@ Each project in `src/data/content.ts` can have its own page at `/work/<slug>`.
 2. Save. A "Read case study" button appears on that project in Selected work, and the page is built automatically.
 
 Good sections to write: the brief (what the client needed), your role, how you approached it, what you built, results, and what you learned.
+
+## Contact form
+
+The form in the Contact section sends messages to your inbox through [Web3Forms](https://web3forms.com) (free, works on static hosting).
+Get an access key there (enter your email, the key arrives by email) and paste it into `contact.web3formsKey` in `src/data/content.ts`.
+Until a key is set, the form opens the visitor's email app with their message filled in.
+
+## Availability badge
+
+`profile.available` in `src/data/content.ts` shows the "Available for work" badge in the hero, nav and mobile menu. Set it to `false` to hide it, or change the wording with `availableLabel`.
+
+## Notes (blog)
+
+Posts live in `src/data/notes.ts`, one object per post, and each gets a page at `/notes/<slug>`. The file explains the block types (paragraphs, headings, lists, code).
+`draft: true` keeps a post off the live site but still shows it in `npm run dev`. The Notes link in the nav only appears once at least one post is published.
+
+## Lab
+
+`/lab` holds small interactive experiments, defined in `src/components/Lab.tsx`. To add one, write a small component and add an entry to the `experiments` list.

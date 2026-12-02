@@ -27,6 +27,9 @@ export const profile = {
   phone: "+91 99017 87660",
   phoneRaw: "919901787660",
   resume: "/resume.pdf",
+  /** Shows the "Available for work" badge in the nav and hero. Set to false when you're not looking. */
+  available: true,
+  availableLabel: "Available for work",
 };
 
 export const socials = {
@@ -235,5 +238,38 @@ export const education = [
 
 export const contact = {
   heading: "Let's build something",
+  /** Words in the heading shown in the gradient */
+  headingGradient: ["something"],
   text: "Open to frontend internships and entry-level roles in Bengaluru and Mysuru.",
+  /**
+   * The contact form sends messages to your inbox through Web3Forms (free, works on static hosting).
+   * Get a key at https://web3forms.com (enter your email, the key arrives by email) and paste it here.
+   * This key is safe to keep in the code: it can only send messages to you.
+   * While it is empty, the form opens the visitor's email app with the message filled in instead.
+   */
+  web3formsKey: "",
+};
+
+/** "How I work" section on the home page */
+export const workProcess = {
+  heading: "How I work",
+  intro: "The same four steps on every project, whether it's a five-page business site or a full web app.",
+  steps: [
+    {
+      title: "Understand",
+      text: "I start by learning what the business needs: who the site is for, what visitors should do, and what content and references the client already has.",
+    },
+    {
+      title: "Design",
+      text: "I design the layout and interface in Figma, mobile and desktop, and review it with the client before any code is written. Changes here are cheap.",
+    },
+    {
+      title: "Build",
+      text: "I build the approved design in React or WordPress with reusable components, so it matches the Figma file and stays easy to update.",
+    },
+    {
+      title: "Launch",
+      text: "Before launch I test on real phones and browsers, tune speed and SEO basics, then deploy and hand over so the client can manage it.",
+    },
+  ],
 };
