@@ -39,7 +39,7 @@ export default function NotesPage() {
                       {n.draft && <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">Draft</span>}
                     </p>
                     <div>
-                      <h2 className="font-display text-2xl font-semibold transition-opacity group-hover:opacity-80 sm:text-3xl"><span className="grad">{n.title}</span></h2>
+                      <h2 className="font-display text-2xl font-semibold sm:text-3xl"><span className="grad-hover">{n.title}</span></h2>
                       <p className="mt-3 max-w-2xl text-muted">{n.summary}</p>
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {n.tags.map((t) => (

@@ -30,19 +30,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFFFFF",
+  themeColor: "#0E0F22",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem('skr-intro'))document.documentElement.classList.add('seen')}catch(e){}`,
-          }}
-        />
-      </head>
       {/* suppressHydrationWarning: browser extensions (cursor/colour-picker tools) add attributes to <body> */}
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>

@@ -61,8 +61,8 @@ export const skills = [
 ];
 
 export const marquee = [
-  ["React", "JavaScript", "Figma", "WordPress", "HTML5", "CSS3"],
-  ["UI/UX", "Responsive", "Material UI", "Divi", "SEO", "Performance"],
+  ["React", "Next.js", "JavaScript", "TypeScript", "Figma", "HTML5", "CSS3"],
+  ["UI/UX", "Tailwind CSS", "GSAP", "Three.js", "Material UI", "Responsive", "Performance"],
 ];
 
 /**

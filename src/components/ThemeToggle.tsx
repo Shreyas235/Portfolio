@@ -8,7 +8,7 @@ export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
   const maskId = "moon-" + useId().replace(/:/g, "");
   useEffect(() => setMounted(true), []);
-  const dark = mounted ? resolvedTheme === "dark" : false;
+  const dark = mounted ? resolvedTheme === "dark" : true;
 
   return (
     <button

@@ -88,7 +88,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
               {readingTime(note)} min read
               {note.draft && <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">Draft, only visible in dev</span>}
             </p>
-            <h1 className="display mt-4 text-4xl font-semibold sm:text-6xl"><span className="grad">{note.title}</span></h1>
+            <h1 className="display mt-4 text-4xl font-semibold sm:text-6xl">{note.title}</h1>
             <p className="mt-6 text-xl leading-relaxed text-muted">{note.summary}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {note.tags.map((t) => (

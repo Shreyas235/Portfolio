@@ -98,11 +98,6 @@ html.lenis body {
   animation-direction: reverse;
 }
 
-/* Preloader: skip on repeat visits within a session */
-html.seen #preloader {
-  display: none;
-}
-
 /* Frosted glass surface, as the original portfolio's .card (in a layer so hover utilities still win) */
 @layer components {
   .glass {
@@ -121,6 +116,19 @@ html.seen #preloader {
   background: linear-gradient(90deg, rgb(var(--violet)), rgb(var(--cyan)));
   -webkit-background-clip: text;
   background-clip: text;
+  color: transparent;
+}
+
+/* Plain text that fades into the gradient when its link (.group) is hovered or focused */
+.grad-hover {
+  background: linear-gradient(90deg, rgb(var(--violet)), rgb(var(--cyan)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: rgb(var(--ink));
+  transition: color 0.4s ease;
+}
+.group:hover .grad-hover,
+.group:focus-visible .grad-hover {
   color: transparent;
 }
 

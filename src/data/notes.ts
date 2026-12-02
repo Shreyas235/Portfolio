@@ -36,7 +36,7 @@ export const notes: Note[] = [
     summary:
       "One shape travels through every section of my site and turns from a wireframe into solid glass as you scroll. Here's how it works with Three.js, GSAP ScrollTrigger and Lenis.",
     tags: ["Three.js", "GSAP", "Next.js"],
-    draft: true,
+    draft: false,
     blocks: [
       {
         type: "p",

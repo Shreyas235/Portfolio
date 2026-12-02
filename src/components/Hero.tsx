@@ -75,7 +75,7 @@ export default function Hero() {
         <h1 className="hero-name display font-semibold text-[11.2vw] sm:text-[10vw] lg:text-[8.2rem]" aria-label={profile.name}>
           {[profile.firstName, profile.lastName].map((w) => (
             <span key={w} aria-hidden="true" className="reveal-mask block whitespace-nowrap">
-              <span className="hero-word reveal-word">{w}</span>
+              <span className="hero-word reveal-word grad">{w}</span>
             </span>
           ))}
         </h1>
