@@ -57,14 +57,12 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-500 ${
         hidden && !open ? "-translate-y-full" : ""
-      }`}
+      } ${scrolled || open ? "border-line/10 bg-bg/85 backdrop-blur-md" : "border-transparent"}`}
     >
       <div
-        className={`wrap flex items-center justify-between gap-4 py-4 transition-all duration-500 ${
-          scrolled ? "backdrop-blur-md" : ""
-        }`}
+        className="wrap flex items-center justify-between gap-4 py-4"
       >
         <div className="flex items-center gap-4">
           <a href="/#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">

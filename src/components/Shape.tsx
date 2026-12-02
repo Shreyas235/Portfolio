@@ -123,7 +123,7 @@ function Blob({ dark, still }: { dark: boolean; still: boolean }) {
 
 export default function Shape() {
   const { resolvedTheme } = useTheme();
-  const dark = resolvedTheme !== "light";
+  const dark = resolvedTheme === "dark";
   const [still, setStill] = useState(false);
   const [mobileDpr, setMobileDpr] = useState(false);
 
