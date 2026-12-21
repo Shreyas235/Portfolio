@@ -7,6 +7,7 @@ import { profile, socials } from "@/data/content";
 import Magnetic from "./Magnetic";
 import AvailableBadge from "./AvailableBadge";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
+import ResumeLink from "./ResumeLink";
 
 function RotatingRole() {
   const [i, setI] = useState(0);
@@ -87,7 +88,7 @@ export default function Hero() {
             <div className="hero-fade mt-8 flex flex-wrap items-center gap-3">
               <Magnetic><a href="#work" className="btn btn-solid">See my work</a></Magnetic>
               <Magnetic><a href="#contact" className="btn btn-ghost">Contact me</a></Magnetic>
-              <Magnetic><a href={profile.resume} download className="btn btn-ghost">Download resume</a></Magnetic>
+              <Magnetic><ResumeLink className="btn btn-ghost">Download resume</ResumeLink></Magnetic>
               <span className="ml-1 flex gap-2">
                 <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="social social-linkedin"><LinkedInIcon /></a>
                 <a href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="social social-github"><GitHubIcon /></a>

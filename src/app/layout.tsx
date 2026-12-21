@@ -3,6 +3,7 @@ import "@fontsource-variable/unbounded";
 import "@fontsource-variable/onest";
 import "./globals.css";
 import Providers from "@/components/Providers";
+import ViewTracker from "@/components/ViewTracker";
 import { SITE_URL } from "@/lib/site";
 
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* suppressHydrationWarning: browser extensions (cursor/colour-picker tools) add attributes to <body> */}
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
+        <ViewTracker />
       </body>
     </html>
   );

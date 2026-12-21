@@ -3,11 +3,14 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { skills, marquee } from "@/data/content";
+import { useSiteContent } from "@/lib/siteContent";
 import RevealText from "./RevealText";
 import SkillIcon from "./SkillIcon";
 
 export default function Skills() {
   const root = useRef<HTMLElement>(null);
+  const site = useSiteContent();
+  const list = site?.skills?.length ? site.skills : skills;
 
   useGSAP(
     () => {
@@ -35,7 +38,7 @@ export default function Skills() {
         scrollTrigger: { trigger: ".marquee-wrap", start: "top bottom", end: "bottom top", scrub: true },
       });
     },
-    { scope: root },
+    { scope: root, dependencies: [JSON.stringify(list)], revertOnUpdate: true },
   );
 
   return (
@@ -43,7 +46,7 @@ export default function Skills() {
       <div className="wrap">
         <RevealText text="What I do" className="display text-5xl font-semibold sm:text-7xl" />
         <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {skills.map((s) => (
+          {list.map((s) => (
             <div key={s.group} className="skill-group">
               <h3 className="font-display text-lg font-semibold"><span className="grad">{s.group}</span></h3>
               <span className="skill-rule mt-4 block h-px origin-left bg-line/20" />

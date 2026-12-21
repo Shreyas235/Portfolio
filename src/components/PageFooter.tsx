@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile, socials } from "@/data/content";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
+import ResumeLink from "./ResumeLink";
 
 /** Small footer for the inner pages (Lab, Notes). */
 export default function PageFooter() {
@@ -16,7 +17,7 @@ export default function PageFooter() {
           <p className="display text-3xl font-semibold sm:text-4xl"><span className="grad">Like what you see?</span></p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/#contact" className="btn btn-solid">Get in touch</Link>
-            <a href={profile.resume} download className="btn btn-ghost">Download resume</a>
+            <ResumeLink className="btn btn-ghost">Download resume</ResumeLink>
           </div>
         </div>
         <ul className="flex gap-2">

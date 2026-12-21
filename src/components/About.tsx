@@ -3,10 +3,14 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { about } from "@/data/content";
+import { useSiteContent } from "@/lib/siteContent";
 import RevealText from "./RevealText";
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
+  const site = useSiteContent();
+  const text = site?.about?.text ?? about.text;
+  const status = site?.about?.status ?? about.status;
 
   useGSAP(
     () => {
@@ -35,7 +39,7 @@ export default function About() {
         });
       });
     },
-    { scope: root },
+    { scope: root, dependencies: [text], revertOnUpdate: true },
   );
 
   return (
@@ -48,12 +52,12 @@ export default function About() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan" />
             </span>
-            {about.status}
+            {status}
           </p>
         </div>
         <div>
           <p className="about-text text-xl leading-relaxed sm:text-[1.6rem] sm:leading-[1.55]">
-            {about.text.split(" ").map((w, i) => (
+            {text.split(" ").map((w, i) => (
               <span key={i} className="about-word">{w} </span>
             ))}
           </p>

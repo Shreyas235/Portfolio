@@ -4,12 +4,14 @@ import { useRef } from "react";
 import Link from "next/link";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { projects } from "@/data/content";
+import { useSiteContent } from "@/lib/siteContent";
 import RevealText from "./RevealText";
 import SceneCanvas from "./scenes/SceneCanvas";
 
 export default function Work() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const site = useSiteContent();
 
   useGSAP(
     () => {
@@ -76,7 +78,7 @@ export default function Work() {
                   {p.stack.map((s) => <li key={s}>{s}</li>)}
                 </ul>
                 <h3 className="display mt-3 text-3xl font-semibold sm:text-5xl"><span className="grad">{p.name}</span></h3>
-                <p className="mt-4 text-lg text-muted">{p.description}</p>
+                <p className="mt-4 text-lg text-muted">{site?.projects?.[p.slug]?.description ?? p.description}</p>
                 {p.points && (
                   <ul className="mt-4 space-y-2 text-[0.98rem]">
                     {p.points.map((pt) => (

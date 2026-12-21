@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { contact, profile } from "@/data/content";
+import { getDb } from "@/lib/firebase";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -30,7 +31,9 @@ export default function ContactForm() {
     }
 
     setStatus("sending");
-    try {
+
+    // Email through Web3Forms
+    const sendMail = async () => {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -45,11 +48,22 @@ export default function ContactForm() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error(json.message || "Send failed");
-      form.reset();
-      setStatus("sent");
-    } catch {
+    };
+
+    // Copy in the admin inbox
+    const saveCopy = async () => {
+      const { addDoc, collection, serverTimestamp } = await import("firebase/firestore");
+      await addDoc(collection(await getDb(), "messages"), { name, email, message, read: false, createdAt: serverTimestamp() });
+    };
+
+    // The message counts as sent if either one worked
+    const results = await Promise.allSettled([sendMail(), saveCopy()]);
+    if (results.every((r) => r.status === "rejected")) {
       setStatus("error");
+      return;
     }
+    form.reset();
+    setStatus("sent");
   }
 
   if (status === "sent") {

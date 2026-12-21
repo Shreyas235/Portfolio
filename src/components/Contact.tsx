@@ -5,6 +5,7 @@ import RevealText from "./RevealText";
 import Magnetic from "./Magnetic";
 import ContactForm from "./ContactForm";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "./Icons";
+import ResumeLink from "./ResumeLink";
 
 const links = [
   { href: socials.whatsapp, label: "WhatsApp", Icon: WhatsAppIcon },
@@ -41,7 +42,7 @@ export default function Contact() {
             <div className="mt-12 flex flex-wrap items-center gap-3">
               <Magnetic><a href={socials.whatsapp} target="_blank" rel="noreferrer" className="btn btn-solid"><WhatsAppIcon /> Send on WhatsApp</a></Magnetic>
               <Magnetic><a href={socials.email} className="btn btn-ghost"><MailIcon /> Send an email</a></Magnetic>
-              <Magnetic><a href={profile.resume} download className="btn btn-ghost">Download resume</a></Magnetic>
+              <Magnetic><ResumeLink className="btn btn-ghost">Download resume</ResumeLink></Magnetic>
             </div>
           </div>
           <ContactForm />

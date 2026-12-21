@@ -1,8 +1,13 @@
+"use client";
+
 import { profile } from "@/data/content";
+import { useSiteContent } from "@/lib/siteContent";
 
 /** Pulsing "Available for work" pill. Renders nothing when profile.available is false. */
 export default function AvailableBadge({ className = "" }: { className?: string }) {
-  if (!profile.available) return null;
+  const site = useSiteContent();
+  const available = site?.available ?? profile.available;
+  if (!available) return null;
   return (
     <a
       href="/#contact"
@@ -12,7 +17,7 @@ export default function AvailableBadge({ className = "" }: { className?: string 
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
       </span>
-      {profile.availableLabel}
+      {site?.availableLabel ?? profile.availableLabel}
     </a>
   );
 }

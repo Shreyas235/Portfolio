@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 import AvailableBadge from "./AvailableBadge";
 import { profile } from "@/data/content";
 import { publishedNotes } from "@/data/notes";
+import ResumeLink from "./ResumeLink";
 
 const sectionLinks = [
   { href: "/#about", label: "About" },
@@ -84,16 +85,16 @@ export default function Nav() {
               <span className={underline(isActive(l.href))} />
             </Link>
           ))}
-          <a href={profile.resume} download className="btn-resume">
+          <ResumeLink className="btn-resume">
             <DownloadIcon /> <span>Resume</span>
-          </a>
+          </ResumeLink>
           <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <a href={profile.resume} download className="btn-resume" aria-label="Download resume">
+          <ResumeLink className="btn-resume" label="Download resume">
             <DownloadIcon /> <span>Resume</span>
-          </a>
+          </ResumeLink>
           <ThemeToggle />
           <button
             type="button"
