@@ -310,7 +310,7 @@ export const contact = {
    * This key is safe to keep in the code: it can only send messages to you.
    * While it is empty, the form opens the visitor's email app with the message filled in instead.
    */
-  web3formsKey: "",
+  web3formsKey: "5c39cfd5-ba9f-4c7a-8345-ecd66f39235d",
 };
 
 /** "How I work" section on the home page */
