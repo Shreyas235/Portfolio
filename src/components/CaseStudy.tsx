@@ -7,6 +7,7 @@ import type { Project } from "@/data/content";
 import RevealText from "./RevealText";
 import SceneCanvas from "./scenes/SceneCanvas";
 import Magnetic from "./Magnetic";
+import ProjectExtras from "./ProjectExtras";
 
 export default function CaseStudy({ project, next }: { project: Project; next: Project }) {
   const root = useRef<HTMLElement>(null);
@@ -82,6 +83,8 @@ export default function CaseStudy({ project, next }: { project: Project; next: P
             </div>
           </section>
         ))}
+
+        <ProjectExtras slug={project.slug} />
 
         {cs.images && cs.images.length > 0 && (
           <section className="cs-block grid gap-10">

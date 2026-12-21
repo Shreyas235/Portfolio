@@ -247,3 +247,43 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* ---------- Shared gentle fade for content that loads in late ---------- */
+.fade-in { animation: fade-in 0.7s ease both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Admin workspace ---------- */
+.adm-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.adm-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.45; will-change: transform; }
+.adm-blob.b1 { width: 46vw; height: 46vw; left: -12vw; top: -14vw; background: rgb(var(--violet)); animation: adm-drift-a 26s ease-in-out infinite alternate; }
+.adm-blob.b2 { width: 40vw; height: 40vw; right: -10vw; top: 18vh; background: rgb(var(--cyan)); opacity: 0.32; animation: adm-drift-b 32s ease-in-out infinite alternate; }
+.adm-blob.b3 { width: 34vw; height: 34vw; left: 30vw; bottom: -18vw; background: #ff6ec7; opacity: 0.2; animation: adm-drift-a 38s ease-in-out infinite alternate-reverse; }
+.adm-grid {
+  position: absolute; inset: 0; opacity: 0.5;
+  background-image: linear-gradient(rgb(var(--line) / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+@keyframes adm-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(9vw, 7vh, 0) scale(1.15); } }
+@keyframes adm-drift-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-8vw, -9vh, 0) scale(0.95); } }
+
+.adm-enter { animation: adm-enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes adm-enter { from { opacity: 0; transform: translateY(12px) scale(0.99); } to { opacity: 1; transform: none; } }
+
+.adm-nav-item { position: relative; display: flex; width: 100%; align-items: center; gap: 0.75rem; border-radius: 1rem; padding: 0.7rem 1rem; text-align: left; color: rgb(var(--muted)); transition: background-color 0.2s, color 0.2s, transform 0.2s; white-space: nowrap; }
+.adm-nav-item:hover { color: rgb(var(--ink)); background: rgb(var(--violet) / 0.08); transform: translateX(2px); }
+.adm-nav-item[aria-current="page"] { color: rgb(var(--ink)); background: linear-gradient(90deg, rgb(var(--violet) / 0.22), rgb(var(--cyan) / 0.08)); }
+.adm-nav-item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: linear-gradient(rgb(var(--violet)), rgb(var(--cyan))); }
+
+.adm-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.adm-card:hover { transform: translateY(-3px); border-color: rgb(var(--violet) / 0.45); box-shadow: 0 18px 40px -24px rgb(var(--violet) / 0.6); }
+
+.adm-ring { transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.adm-bar { transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.adm-pulse { animation: adm-pulse 2.2s ease-in-out infinite; }
+@keyframes adm-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--violet) / 0.5); } 50% { box-shadow: 0 0 0 7px rgb(var(--violet) / 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-blob, .adm-enter, .fade-in, .adm-pulse { animation: none; }
+  .adm-ring, .adm-bar, .adm-card, .adm-nav-item { transition: none; }
+}

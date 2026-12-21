@@ -19,6 +19,11 @@ import { about, profile, projects, skills as defaultSkills } from "@/data/conten
 import { ADMIN_UID } from "@/lib/firebaseConfig";
 import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
 import { resetSiteContentCache } from "@/lib/siteContent";
+import Overview from "./Overview";
+import Planner from "./Planner";
+import Notes from "./Notes";
+import ProjectsTab from "./ProjectsTab";
+import TestimonialTab from "./TestimonialTab";
 
 const field =
   "mt-2 w-full rounded-2xl border border-line/20 bg-transparent px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-violet focus:outline-none";
@@ -26,7 +31,12 @@ const field =
 const fmt = (d: Date | null) => (d ? d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "");
 
 function Shell({ children }: { children: ReactNode }) {
-  return <main className="wrap relative z-10 min-h-screen pb-24 pt-28">{children}</main>;
+  return (
+    <>
+      <Background />
+      <main className="wrap relative z-10 min-h-screen pb-24 pt-28">{children}</main>
+    </>
+  );
 }
 
 /* ---------- Sign in ---------- */
@@ -431,10 +441,35 @@ function Stats() {
 
 /* ---------- Dashboard ---------- */
 
-type Tab = "messages" | "content" | "resume" | "stats";
+type Tab = "overview" | "messages" | "content" | "projects" | "testimonial" | "resume" | "stats" | "planner" | "notes";
+
+const SITE_TABS: [Tab, string][] = [
+  ["overview", "Overview"],
+  ["messages", "Messages"],
+  ["content", "Site text"],
+  ["projects", "Projects"],
+  ["testimonial", "Testimonial"],
+  ["resume", "Resume"],
+  ["stats", "Stats"],
+];
+const WORK_TABS: [Tab, string][] = [
+  ["planner", "2027 planner"],
+  ["notes", "My works"],
+];
+
+function Background() {
+  return (
+    <div className="adm-bg" aria-hidden="true">
+      <div className="adm-blob b1" />
+      <div className="adm-blob b2" />
+      <div className="adm-blob b3" />
+      <div className="adm-grid" />
+    </div>
+  );
+}
 
 function Dashboard() {
-  const [tab, setTab] = useState<Tab>("messages");
+  const [tab, setTab] = useState<Tab>("overview");
   const [messages, setMessages] = useState<Msg[] | null>(null);
   const [error, setError] = useState("");
 
@@ -446,49 +481,57 @@ function Dashboard() {
   }, []);
 
   const unread = messages?.filter((m) => !m.read).length ?? 0;
-  const tabs: [Tab, string][] = [
-    ["messages", unread ? `Messages (${unread})` : "Messages"],
-    ["content", "Content"],
-    ["resume", "Resume"],
-    ["stats", "Stats"],
-  ];
+  const titles = Object.fromEntries([...SITE_TABS, ...WORK_TABS]) as Record<Tab, string>;
 
-  return (
-    <Shell>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="display text-4xl font-semibold sm:text-5xl"><span className="grad">Admin</span></h1>
-        <div className="flex gap-3">
-          <a href="/" className="btn btn-ghost">View site</a>
-          <button type="button" className="btn btn-ghost" onClick={() => void signOut(adminAuth())}>Sign out</button>
-        </div>
-      </div>
-
-      <div role="tablist" aria-label="Admin sections" className="mt-8 flex flex-wrap gap-2">
-        {tabs.map(([key, label]) => (
-          <button
-            key={key}
-            role="tab"
-            type="button"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={`rounded-full border px-5 py-2 text-[0.95rem] transition-colors ${
-              tab === key ? "border-violet bg-violet/15 text-ink" : "border-line/20 text-muted hover:text-ink"
-            }`}
-          >
-            {label}
+  function NavGroup({ label, tabs }: { label: string; tabs: [Tab, string][] }) {
+    return (
+      <div className="flex gap-1 lg:block lg:space-y-1">
+        <p className="hidden px-4 pb-1 pt-4 text-[0.85rem] text-muted lg:block">{label}</p>
+        {tabs.map(([key, name]) => (
+          <button key={key} type="button" className="adm-nav-item lg:!w-full" aria-current={tab === key ? "page" : undefined} onClick={() => setTab(key)}>
+            {name}
+            {key === "messages" && unread > 0 && <span className="adm-pulse ml-auto rounded-full bg-violet px-2 py-0.5 text-xs text-white">{unread}</span>}
           </button>
         ))}
       </div>
+    );
+  }
 
-      {error && <p role="alert" className="mt-6 text-red-600 dark:text-red-400">{error}</p>}
+  return (
+    <>
+      <Background />
+      <div className="wrap relative z-10 min-h-screen pb-24 pt-24 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10 lg:pt-28">
+        <aside aria-label="Admin sections" className="lg:sticky lg:top-28 lg:self-start">
+          <div className="glass rounded-3xl p-3">
+            <p className="display px-4 py-3 text-2xl font-semibold"><span className="grad">Admin</span></p>
+            <nav className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-1 lg:block lg:overflow-visible">
+              <NavGroup label="Site" tabs={SITE_TABS} />
+              <NavGroup label="Workspace" tabs={WORK_TABS} />
+            </nav>
+            <div className="mt-3 flex gap-2 border-t border-line/10 p-2 pt-3">
+              <a href="/" className="btn btn-ghost !px-4 !py-2">View site</a>
+              <button type="button" className="btn btn-ghost !px-4 !py-2" onClick={() => void signOut(adminAuth())}>Sign out</button>
+            </div>
+          </div>
+        </aside>
 
-      <div className="mt-8">
-        {tab === "messages" && <Messages items={messages} setItems={setMessages} />}
-        {tab === "content" && <Content />}
-        {tab === "resume" && <ResumeTab />}
-        {tab === "stats" && <Stats />}
+        <main className="mt-8 min-w-0 lg:mt-0">
+          <h1 className="sr-only">{titles[tab]}</h1>
+          {error && <p role="alert" className="mb-6 text-red-600 dark:text-red-400">{error}</p>}
+          <div key={tab} className="adm-enter">
+            {tab === "overview" && <Overview unread={unread} onGo={setTab} />}
+            {tab === "messages" && <Messages items={messages} setItems={setMessages} />}
+            {tab === "content" && <Content />}
+            {tab === "projects" && <ProjectsTab />}
+            {tab === "testimonial" && <TestimonialTab />}
+            {tab === "resume" && <ResumeTab />}
+            {tab === "stats" && <Stats />}
+            {tab === "planner" && <Planner />}
+            {tab === "notes" && <Notes />}
+          </div>
+        </main>
       </div>
-    </Shell>
+    </>
   );
 }
 

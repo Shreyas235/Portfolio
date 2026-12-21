@@ -9,6 +9,7 @@ import Process from "@/components/Process";
 import Work from "@/components/Work";
 import LiveSites from "@/components/LiveSites";
 import Experience from "@/components/Experience";
+import Testimonial from "@/components/Testimonial";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
         <Work />
         <LiveSites />
         <Experience />
+        <Testimonial />
         <Contact />
       </main>
     </>
