@@ -28,9 +28,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const project = projects[index];
   if (!project?.caseStudy) notFound();
 
-  // Next project with a case study, else the next project in the list
-  const withCase = projects.filter((p) => p.caseStudy && p.slug !== slug);
-  const next = withCase[0] ?? projects[(index + 1) % projects.length];
+  // The next project in the list that has a case study, wrapping around to the first
+  const withCase = projects.filter((p) => p.caseStudy);
+  const at = withCase.findIndex((p) => p.slug === slug);
+  const next = withCase[(at + 1) % withCase.length];
 
   return (
     <>
