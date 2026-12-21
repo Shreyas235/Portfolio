@@ -1,5 +1,5 @@
 import {
-  siHtml5, siCss, siJavascript, siReact, siMui, siFigma, siVite, siFirebase,
+  siHtml5, siCss, siJavascript, siReact, siMui, siFigma, siWordpress,
   siAxios, siRedux, siReactrouter, siTailwindcss, siTypescript, siNextdotjs, siGit,
 } from "simple-icons";
 
@@ -13,8 +13,7 @@ const brands: Record<string, Brand> = {
   "React.js": siReact,
   "Material UI": siMui,
   Figma: siFigma,
-  Vite: siVite,
-  Firebase: siFirebase,
+  WordPress: siWordpress,
   Axios: siAxios,
   "Redux Toolkit": siRedux,
   "React Router": siReactrouter,
@@ -31,6 +30,7 @@ const line: Record<string, React.ReactNode> = {
   "SEO basics": <><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M8 13l2-2 2 1.5 2.5-3" /></>,
   Performance: <><path d="M4 18a8 8 0 1 1 16 0" /><path d="m12 18 4-5" /><circle cx="12" cy="18" r="1" /></>,
   "React Hooks": <><path d="M16 4a3 3 0 1 1-3 3v9a4 4 0 1 1-8 0v-2" /><path d="m3 15 2-2 2 2" /></>,
+  "Divi Builder": <><circle cx="12" cy="12" r="9" /><path d="M9.5 7.5h2.2a4.5 4.5 0 0 1 0 9H9.5z" /></>,
 };
 
 export default function SkillIcon({ name }: { name: string }) {

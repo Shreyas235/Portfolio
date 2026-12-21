@@ -1,6 +1,15 @@
 // All site text lives here. Edit this file to change content — no component changes needed.
 
-export type SceneKey = "crm" | "bks" | "team";
+export type SceneKey =
+  | "crm"
+  | "bks"
+  | "music"
+  | "health"
+  | "hotel"
+  | "realestate"
+  | "agro"
+  | "construction"
+  | "team";
 
 export const profile = {
   name: "Shreyas Kowndinya R",
@@ -35,27 +44,27 @@ export const socials = {
 
 export const about = {
   status: "Open to internships and entry-level roles",
-  text: "I'm a frontend developer and UI designer (Figma) who builds responsive websites and React.js interfaces for real clients. Since 2024 I've worked as a freelance frontend developer at BK'S Tech Solutions, delivering 10+ client websites, a React and Material UI CRM frontend, and a company website and team app built with AI assistance. I'm strengthening my JavaScript and React fundamentals every day, and I'm looking for an entry-level frontend role where I can grow in a team that builds products.",
+  text: "I'm a frontend developer and UI/UX designer who builds responsive, user-friendly websites and web apps. I work with HTML5, CSS3, JavaScript, React.js and WordPress, and design in Figma. I've delivered around 10 client websites, and I enjoy turning ideas into clean, intuitive digital experiences. I'm always learning, sharpening my JavaScript through daily problem solving and going deeper into React and TypeScript. I'm looking for an internship or entry-level role where I can grow with a team and build products people enjoy using.",
   stats: [
     { value: 10, suffix: "+", label: "Client websites" },
-    { value: 2, suffix: "+", label: "Years building for clients" },
-    { value: 3, suffix: "", label: "Live projects" },
+    { value: 1, suffix: "+", label: "Year building for clients" },
+    { value: 5, suffix: "+", label: "Live sites" },
   ],
 };
 
 export const skills = [
+  { group: "Build", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Material UI"] },
+  { group: "Design", items: ["Figma", "UI/UX design", "Responsive layouts"] },
+  { group: "Websites", items: ["WordPress", "Divi Builder", "SEO basics", "Performance"] },
   {
-    group: "Build",
-    items: ["HTML5", "CSS3", "JavaScript", "React.js", "React Router", "Material UI", "Vite", "Git & GitHub"],
+    group: "Learning now",
+    items: ["React Hooks", "React Router", "Axios", "Redux Toolkit", "Tailwind CSS", "TypeScript", "Next.js", "Git & GitHub"],
   },
-  { group: "Design", items: ["Figma", "UI/UX design", "Responsive layouts", "SEO basics", "Performance"] },
-  { group: "Used in projects", items: ["Firebase", "PWA", "PHP & MySQL", "REST APIs", "GitHub Actions"] },
-  { group: "Learning now", items: ["React Hooks", "JavaScript fundamentals", "Node.js & Express"] },
 ];
 
 export const marquee = [
-  ["React", "JavaScript", "Material UI", "Firebase", "Figma", "HTML5", "CSS3"],
-  ["UI/UX", "Vite", "Responsive", "PWA", "React Router", "Performance", "REST APIs"],
+  ["React", "Next.js", "JavaScript", "TypeScript", "Figma", "HTML5", "CSS3"],
+  ["UI/UX", "Tailwind CSS", "GSAP", "Three.js", "Material UI", "Responsive", "Performance"],
 ];
 
 /**
@@ -90,7 +99,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "windreamway-crm",
-    name: "Windreamway CRM & Membership System",
+    name: "Windreamway",
     stack: ["React.js", "Material UI"],
     description:
       "A responsive frontend to manage customers, promoters, memberships and payments, with admin dashboards connected to the backend APIs and login.",
@@ -216,17 +225,68 @@ export const projects: Project[] = [
   },
 ];
 
+export const liveSites: {
+  industry: string;
+  name: string;
+  description: string;
+  domain: string;
+  scene: SceneKey;
+}[] = [
+  {
+    industry: "Healthcare",
+    name: "Reha Diagnostics",
+    description:
+      "Reha Diagnostics Center is a diagnostic center focused on dependable testing and patient care, with a clean website that helps patients find services and reach the center easily.",
+    domain: "rehadiagnostics.com",
+    scene: "health",
+  },
+  {
+    industry: "Hospitality",
+    name: "Nityotsava Residency",
+    description:
+      "Nityotsava Residency is a hotel and restaurant offering comfortable stays and dining, with a welcoming website that shows the property and makes booking enquiries simple.",
+    domain: "nityotsavaresidency.com",
+    scene: "hotel",
+  },
+  {
+    industry: "Real estate",
+    name: "Ananta Habitat",
+    description:
+      "Ananta Habitat is a builders and developers company creating residential spaces, with a website that presents its projects clearly and builds buyer trust.",
+    domain: "ananthabitat.com",
+    scene: "realestate",
+  },
+  {
+    industry: "Food processing",
+    name: "Vegwings Agro Pvt. Ltd.",
+    description:
+      "Vegwings Agro prepares fresh vegetables and fruits, cutting, processing and packing them with strict hygiene. The website presents the company and its products.",
+    domain: "vegwingsagro.com",
+    scene: "agro",
+  },
+  {
+    industry: "Construction",
+    name: "Raksha Engineers",
+    description:
+      "Raksha Engineers is a development and construction company, with a professional website that showcases its work and makes it easy for clients to get in touch.",
+    domain: "rakshaengineers.com",
+    scene: "construction",
+  },
+];
+
 export const experience = [
   {
-    role: "Freelance Frontend Developer",
+    role: "Frontend Web Developer",
     company: "BK'S Tech Solutions",
-    period: "Apr 2024 – Present",
-    type: "Freelance",
+    period: "Apr 2025 – Present",
+    type: "Full-time",
     points: [
-      "Deliver 10+ responsive client websites and web apps, taking designs from Figma to final code.",
-      "Build React.js and Material UI frontends, including admin dashboards with filters, searchable tables and PDF reports.",
-      "Integrate APIs and authentication with backend teams.",
-      "Work directly with clients to turn requirements into clean, user-friendly interfaces, tested for mobile and speed.",
+      "Build responsive websites, landing pages and web applications using HTML5, CSS3, JavaScript, React.js and WordPress (Divi Builder).",
+      "Built around 10 client websites, mostly in WordPress, extended with custom HTML, CSS and JavaScript.",
+      "Design UI/UX for web applications in Figma and build the designs in code, from layout to final interface.",
+      "Work directly with clients to turn business requirements into user-friendly, visually appealing interfaces.",
+      "Apply SEO best practices, performance optimization and mobile-first design so sites work well on every device.",
+      "Collaborate with the development team to deliver scalable web solutions.",
     ],
   },
 ];
@@ -251,4 +311,28 @@ export const contact = {
    * While it is empty, the form opens the visitor's email app with the message filled in instead.
    */
   web3formsKey: "",
+};
+
+/** "How I work" section on the home page */
+export const workProcess = {
+  heading: "How I work",
+  intro: "The same four steps on every project, whether it's a five-page business site or a full web app.",
+  steps: [
+    {
+      title: "Understand",
+      text: "I start by learning what the business needs: who the site is for, what visitors should do, and what content and references the client already has.",
+    },
+    {
+      title: "Design",
+      text: "I design the layout and interface in Figma, mobile and desktop, and review it with the client before any code is written. Changes here are cheap.",
+    },
+    {
+      title: "Build",
+      text: "I build the approved design in React or WordPress with reusable components, so it matches the Figma file and stays easy to update.",
+    },
+    {
+      title: "Launch",
+      text: "Before launch I test on real phones and browsers, tune speed and SEO basics, then deploy and hand over so the client can manage it.",
+    },
+  ],
 };

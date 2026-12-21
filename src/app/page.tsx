@@ -5,7 +5,9 @@ import ShapeLayer from "@/components/ShapeLayer";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
+import Process from "@/components/Process";
 import Work from "@/components/Work";
+import LiveSites from "@/components/LiveSites";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 
@@ -20,7 +22,9 @@ export default function Home() {
         <Hero />
         <About />
         <Skills />
+        <Process />
         <Work />
+        <LiveSites />
         <Experience />
         <Contact />
       </main>

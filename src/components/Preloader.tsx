@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { markIntroDone } from "@/lib/intro";
-import { profile } from "@/data/content";
+import { profile, workProcess } from "@/data/content";
 
 /**
  * Intro, told as the "Figma → React" story:
@@ -13,14 +13,12 @@ import { profile } from "@/data/content";
  * from another page inside the site. Skipped for reduced motion.
  */
 
-// Words shown while the loader counts up
-const steps = ["Understand", "Design", "Build", "Launch"];
-
 // Module state survives client-side navigation but resets on a reload
 let played = false;
 
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
+  const steps = workProcess.steps.map((s) => s.title);
 
   useGSAP(
     () => {
