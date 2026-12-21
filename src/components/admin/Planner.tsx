@@ -20,6 +20,26 @@ const COLUMNS: { key: Status; label: string }[] = [
   { key: "doing", label: "Doing" },
   { key: "done", label: "Done" },
 ];
+const STARTER_GOALS: Omit<Goal, "id" | "done">[] = [
+  { q: 1, title: "Land a frontend developer job" },
+  { q: 1, title: "Finish the portfolio and clean up GitHub" },
+  { q: 1, title: "Learn JavaScript fundamentals properly" },
+  { q: 2, title: "Build two React projects from scratch" },
+  { q: 2, title: "Learn Node.js and build a REST API" },
+  { q: 3, title: "Ship the Virex ERP procurement module" },
+  { q: 3, title: "Learn TypeScript" },
+  { q: 4, title: "Launch the YouTube channel" },
+  { q: 4, title: "Review 2027 and plan 2028" },
+];
+const STARTER_TASKS = [
+  "Add real screenshots to each portfolio case study",
+  "Ask a client for a real testimonial",
+  "Apply to 5 frontend jobs every week",
+  "Pin the best repos on GitHub",
+  "Finish one JavaScript course module a week",
+  "Practise one coding problem a day",
+];
+
 const field =
   "w-full rounded-xl border border-line/20 bg-transparent px-3 py-2 text-ink placeholder:text-muted/70 focus:border-violet focus:outline-none";
 
@@ -64,6 +84,15 @@ export default function Planner() {
 
   const setGoals = (fn: (g: Goal[]) => Goal[]) => update((d) => ({ ...d, goals: fn(d.goals) }));
   const setTasks = (fn: (t: Task[]) => Task[]) => update((d) => ({ ...d, tasks: fn(d.tasks) }));
+  function addStarter() {
+    update((d) => {
+      const have = new Set([...d.goals.map((g) => g.title), ...d.tasks.map((x) => x.title)]);
+      return {
+        goals: [...d.goals, ...STARTER_GOALS.filter((g) => !have.has(g.title)).map((g) => ({ ...g, id: uid(), done: false }))],
+        tasks: [...d.tasks, ...STARTER_TASKS.filter((x) => !have.has(x)).map((title) => ({ id: uid(), title, status: "todo" as Status }))],
+      };
+    });
+  }
   const move = (id: string, dir: -1 | 1) =>
     setTasks((ts) =>
       ts.map((t) => {
@@ -81,7 +110,10 @@ export default function Planner() {
             <h2 className="display text-4xl font-semibold sm:text-6xl"><span className="grad">{YEAR}</span> plan</h2>
             <p className="mt-2 text-muted">{done} of {data.goals.length} goals done</p>
           </div>
-          <SaveBadge state={state} />
+          <div className="flex items-center gap-4">
+            <SaveBadge state={state} />
+            <button type="button" className="btn btn-ghost !px-4 !py-2" onClick={addStarter}>Add starter ideas</button>
+          </div>
         </div>
         <div className="mt-6 h-2 overflow-hidden rounded-full bg-line/10" role="progressbar" aria-valuenow={Math.round(overall)} aria-valuemin={0} aria-valuemax={100} aria-label="Year progress">
           <div className="adm-bar h-full rounded-full bg-gradient-to-r from-violet to-cyan" style={{ width: `${overall}%` }} />
@@ -129,7 +161,7 @@ export default function Planner() {
                 <h4 className="flex items-center justify-between font-medium">
                   {col.label} <span className="rounded-full bg-violet/15 px-2 py-0.5 text-xs text-violet">{items.length}</span>
                 </h4>
-                <ul className="mt-4 space-y-3">
+                <ul data-lenis-prevent className="adm-scroll adm-fade mt-4 max-h-[14rem] space-y-3 overflow-y-auto pr-1">
                   {items.map((t) => (
                     <li key={t.id} className="adm-enter rounded-2xl border border-line/15 p-3">
                       <p className={col.key === "done" ? "text-muted line-through" : ""}>{t.title}</p>
