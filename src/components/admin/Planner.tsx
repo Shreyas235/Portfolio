@@ -100,9 +100,9 @@ export default function Planner() {
                 </div>
                 <Ring value={goals.filter((g) => g.done).length} total={goals.length} />
               </div>
-              <ul data-lenis-prevent className="mt-4 max-h-[9.5rem] space-y-2 overflow-y-auto pr-1">
+              <ul data-lenis-prevent className="adm-scroll adm-fade mt-4 max-h-[9.5rem] space-y-2 overflow-y-auto pr-1">
                 {goals.map((g) => (
-                  <li key={g.id} className="flex items-center gap-3">
+                  <li key={g.id} className="adm-enter flex items-center gap-3">
                     <input
                       type="checkbox" checked={g.done} aria-label={`Done: ${g.title}`} className="h-5 w-5 shrink-0"
                       onChange={() => setGoals((gs) => gs.map((x) => (x.id === g.id ? { ...x, done: !x.done } : x)))}

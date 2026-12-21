@@ -292,3 +292,13 @@ html.lenis body {
 .adm-root { zoom: 1.14; }
 @media (max-width: 1023px) { .adm-root { zoom: 1; } }
 .adm-nav-item { font-size: 1.05rem; }
+
+/* Thin gradient scrollbars that widen on hover, and soft fades at the ends of scrolling lists */
+.adm-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--violet) / 0.6) transparent; }
+.adm-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.adm-scroll::-webkit-scrollbar-track { background: transparent; }
+.adm-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.adm-scroll::-webkit-scrollbar-thumb { border-radius: 9999px; background: linear-gradient(rgb(var(--violet)), rgb(var(--cyan))); opacity: 0.7; transition: opacity 0.2s; }
+.adm-scroll:hover::-webkit-scrollbar { width: 9px; }
+.adm-scroll::-webkit-scrollbar-thumb:hover { opacity: 1; }
+.adm-fade { padding-block: 10px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
