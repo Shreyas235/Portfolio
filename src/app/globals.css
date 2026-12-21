@@ -287,3 +287,8 @@ html.lenis body {
   .adm-blob, .adm-enter, .fade-in, .adm-pulse { animation: none; }
   .adm-ring, .adm-bar, .adm-card, .adm-nav-item { transition: none; }
 }
+
+/* Bigger admin: everything scales up a little on desktop */
+.adm-root { zoom: 1.14; }
+@media (max-width: 1023px) { .adm-root { zoom: 1; } }
+.adm-nav-item { font-size: 1.05rem; }

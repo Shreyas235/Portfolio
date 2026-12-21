@@ -500,7 +500,7 @@ function Dashboard() {
   return (
     <>
       <Background />
-      <div className="wrap relative z-10 min-h-screen pb-24 pt-24 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10 lg:pt-28">
+      <div className="adm-root relative z-10 mx-auto w-full max-w-[1800px] px-5 pb-24 pt-24 sm:px-8 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-12 lg:px-12 lg:pt-28">
         <aside aria-label="Admin sections" className="lg:sticky lg:top-28 lg:self-start">
           <div className="glass rounded-3xl p-3">
             <p className="display px-4 py-3 text-2xl font-semibold"><span className="grad">Admin</span></p>
@@ -508,9 +508,9 @@ function Dashboard() {
               <NavGroup label="Site" tabs={SITE_TABS} />
               <NavGroup label="Workspace" tabs={WORK_TABS} />
             </nav>
-            <div className="mt-3 flex gap-2 border-t border-line/10 p-2 pt-3">
-              <a href="/" className="btn btn-ghost !px-4 !py-2">View site</a>
-              <button type="button" className="btn btn-ghost !px-4 !py-2" onClick={() => void signOut(adminAuth())}>Sign out</button>
+            <div className="mt-3 flex gap-2 border-t border-line/10 p-2 pt-3 whitespace-nowrap">
+              <a href="/" className="btn btn-ghost !px-4 !py-2 whitespace-nowrap">View site</a>
+              <button type="button" className="btn btn-ghost !px-4 !py-2 whitespace-nowrap" onClick={() => void signOut(adminAuth())}>Sign out</button>
             </div>
           </div>
         </aside>
