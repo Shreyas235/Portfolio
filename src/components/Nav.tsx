@@ -1,24 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 import AvailableBadge from "./AvailableBadge";
 import { profile } from "@/data/content";
-import { publishedNotes } from "@/data/notes";
 
 const sectionLinks = [
   { href: "/#about", label: "About" },
   { href: "/#work", label: "Work" },
   { href: "/#experience", label: "Experience" },
   { href: "/#contact", label: "Contact" },
-];
-
-// Separate pages. Notes only appears once at least one note is published.
-const pageLinks = [
-  { href: "/lab", label: "Lab" },
-  ...(publishedNotes.length ? [{ href: "/notes", label: "Notes" }] : []),
 ];
 
 function DownloadIcon() {
@@ -33,7 +24,6 @@ export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     let last = window.scrollY;
@@ -47,7 +37,6 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const linkClass = (active: boolean) =>
     `group relative text-[0.95rem] transition-colors hover:text-ink ${active ? "text-ink" : "text-muted"}`;
   const underline = (active: boolean) =>
@@ -77,12 +66,6 @@ export default function Nav() {
               {l.label}
               <span className={underline(false)} />
             </a>
-          ))}
-          {pageLinks.map((l) => (
-            <Link key={l.href} href={l.href} className={linkClass(isActive(l.href))} aria-current={isActive(l.href) ? "page" : undefined}>
-              {l.label}
-              <span className={underline(isActive(l.href))} />
-            </Link>
           ))}
           <a href={profile.resume} download className="btn-resume">
             <DownloadIcon /> <span>Resume</span>
@@ -121,11 +104,6 @@ export default function Nav() {
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-2 text-3xl">
               {l.label}
             </a>
-          ))}
-          {pageLinks.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-2 text-3xl">
-              {l.label}
-            </Link>
           ))}
           <AvailableBadge className="mt-4 self-start" />
         </div>
