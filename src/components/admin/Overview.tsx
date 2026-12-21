@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { collection, doc, getDoc, getDocs, limit, orderBy, query } from "firebase/firestore";
 import { adminDb } from "@/lib/firebaseAdmin";
 
-type Tab = "messages" | "planner" | "stats" | "content" | "projects" | "notes";
+type Tab = "messages" | "planner" | "stats" | "content" | "projects" | "notes" | "focus" | "jobs";
 
 function useCountUp(target: number) {
   const [n, setN] = useState(0);
@@ -83,7 +83,9 @@ export default function Overview({ unread, onGo }: { unread: number; onGo: (t: T
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <button type="button" className="btn btn-solid" onClick={() => onGo("planner")}>Plan 2027</button>
+        <button type="button" className="btn btn-solid" onClick={() => onGo("focus")}>Today&apos;s focus</button>
+        <button type="button" className="btn btn-ghost" onClick={() => onGo("planner")}>Plan 2027</button>
+        <button type="button" className="btn btn-ghost" onClick={() => onGo("jobs")}>Job tracker</button>
         <button type="button" className="btn btn-ghost" onClick={() => onGo("content")}>Edit site text</button>
         <button type="button" className="btn btn-ghost" onClick={() => onGo("projects")}>Add screenshots</button>
         <button type="button" className="btn btn-ghost" onClick={() => onGo("notes")}>New note</button>
