@@ -3,17 +3,12 @@ import "@fontsource-variable/unbounded";
 import "@fontsource-variable/onest";
 import "./globals.css";
 import Providers from "@/components/Providers";
+import { SITE_URL } from "@/lib/site";
 
-// Absolute base for OG/Twitter image URLs. Set NEXT_PUBLIC_SITE_URL for a custom
-// domain; on Vercel the production domain is picked up automatically.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:5173");
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Shreyas Kowndinya R — Frontend Developer & UI/UX Designer",
   description:
     "Frontend developer and UI/UX designer in Mysuru. I design in Figma and build fast, responsive websites and web apps in React and WordPress.",
@@ -21,8 +16,12 @@ export const metadata: Metadata = {
     title: "Shreyas Kowndinya R — Frontend Developer & UI/UX Designer",
     description: "Figma → React. Pixel-perfect design, production-ready code.",
     type: "website",
-    images: ["/og.png"],
+    url: SITE_URL,
+    siteName: "Shreyas Kowndinya R",
+    locale: "en_IN",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Shreyas Kowndinya R, Frontend Developer" }],
   },
+  twitter: { card: "summary_large_image", title: "Shreyas Kowndinya R — Frontend Developer & UI/UX Designer", images: ["/og.png"] },
   icons: { icon: "/favicon.svg" },
 };
 
