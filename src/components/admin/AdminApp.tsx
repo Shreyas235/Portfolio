@@ -500,8 +500,8 @@ function Dashboard() {
   return (
     <>
       <Background />
-      <div className="adm-root relative z-10 mx-auto w-full max-w-[1800px] px-5 pb-24 pt-24 sm:px-8 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-12 lg:px-12 lg:pt-28">
-        <aside aria-label="Admin sections" className="lg:sticky lg:top-28 lg:self-start">
+      <div className="adm-root relative z-10 mx-auto w-full max-w-[1800px] px-5 pb-24 pt-24 sm:px-8 lg:grid lg:h-[calc(100vh/1.14)] lg:grid-cols-[17rem_1fr] lg:gap-12 lg:overflow-hidden lg:px-12 lg:pb-8 lg:pt-8">
+        <aside aria-label="Admin sections" data-lenis-prevent className="lg:h-full lg:overflow-y-auto">
           <div className="glass rounded-3xl p-3">
             <p className="display px-4 py-3 text-2xl font-semibold"><span className="grad">Admin</span></p>
             <nav className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-1 lg:block lg:overflow-visible">
@@ -515,7 +515,7 @@ function Dashboard() {
           </div>
         </aside>
 
-        <main className="mt-8 min-w-0 lg:mt-0">
+        <main data-lenis-prevent className="mt-8 min-w-0 lg:mt-0 lg:h-full lg:overflow-y-auto lg:pb-16 lg:pr-3">
           <h1 className="sr-only">{titles[tab]}</h1>
           {error && <p role="alert" className="mb-6 text-red-600 dark:text-red-400">{error}</p>}
           <div key={tab} className="adm-enter">

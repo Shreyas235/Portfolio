@@ -88,7 +88,7 @@ export default function Planner() {
         </div>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid items-start gap-5 md:grid-cols-2">
         {QUARTERS.map((qt) => {
           const goals = data.goals.filter((g) => g.q === qt.q);
           return (
@@ -100,7 +100,7 @@ export default function Planner() {
                 </div>
                 <Ring value={goals.filter((g) => g.done).length} total={goals.length} />
               </div>
-              <ul className="mt-4 space-y-2">
+              <ul data-lenis-prevent className="mt-4 max-h-[9.5rem] space-y-2 overflow-y-auto pr-1">
                 {goals.map((g) => (
                   <li key={g.id} className="flex items-center gap-3">
                     <input
