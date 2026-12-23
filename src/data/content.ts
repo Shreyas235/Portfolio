@@ -44,7 +44,7 @@ export const socials = {
 
 export const about = {
   status: "Open to internships and entry-level roles",
-  text: "I'm a frontend developer and UI/UX designer who builds responsive, user-friendly websites and web apps. I work with HTML5, CSS3, JavaScript, React.js and WordPress, and design in Figma. I've delivered around 10 client websites, and I enjoy turning ideas into clean, intuitive digital experiences. I'm always learning, sharpening my JavaScript through daily problem solving and going deeper into React and TypeScript. I'm looking for an internship or entry-level role where I can grow with a team and build products people enjoy using.",
+  text: "I'm a frontend developer and UI/UX designer who builds responsive, user-friendly websites and web apps. I work with HTML5, CSS3, JavaScript, React.js and Material UI, and design in Figma. I've delivered around 10 client websites, and I enjoy turning ideas into clean, intuitive digital experiences. I'm always learning, sharpening my JavaScript through daily problem solving and going deeper into React and TypeScript. I'm looking for an internship or entry-level role where I can grow with a team and build products people enjoy using.",
   stats: [
     { value: 10, suffix: "+", label: "Client websites" },
     { value: 1, suffix: "+", label: "Year building for clients" },
@@ -55,7 +55,7 @@ export const about = {
 export const skills = [
   { group: "Build", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Material UI"] },
   { group: "Design", items: ["Figma", "UI/UX design", "Responsive layouts"] },
-  { group: "Websites", items: ["WordPress", "Divi Builder", "SEO basics", "Performance"] },
+  { group: "Websites", items: ["Responsive layouts", "SEO basics", "Performance"] },
   {
     group: "Learning now",
     items: ["React Hooks", "React Router", "Axios", "Redux Toolkit", "Tailwind CSS", "TypeScript", "Next.js", "Git & GitHub"],
@@ -281,8 +281,8 @@ export const experience = [
     period: "Apr 2025 – Present",
     type: "Full-time",
     points: [
-      "Build responsive websites, landing pages and web applications using HTML5, CSS3, JavaScript, React.js and WordPress (Divi Builder).",
-      "Built around 10 client websites, mostly in WordPress, extended with custom HTML, CSS and JavaScript.",
+      "Build responsive websites, landing pages and web applications using HTML5, CSS3, JavaScript, React.js and Material UI.",
+      "Built around 10 client websites, with custom HTML, CSS and JavaScript.",
       "Design UI/UX for web applications in Figma and build the designs in code, from layout to final interface.",
       "Work directly with clients to turn business requirements into user-friendly, visually appealing interfaces.",
       "Apply SEO best practices, performance optimization and mobile-first design so sites work well on every device.",
@@ -328,7 +328,7 @@ export const workProcess = {
     },
     {
       title: "Build",
-      text: "I build the approved design in React or WordPress with reusable components, so it matches the Figma file and stays easy to update.",
+      text: "I build the approved design in React with reusable components, so it matches the Figma file and stays easy to update.",
     },
     {
       title: "Launch",

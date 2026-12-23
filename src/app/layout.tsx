@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "Shreyas Kowndinya R — Frontend Developer & UI/UX Designer",
   description:
-    "Frontend developer and UI/UX designer in Mysuru. I design in Figma and build fast, responsive websites and web apps in React and WordPress.",
+    "Frontend developer and UI/UX designer in Mysuru. I design in Figma and build fast, responsive websites and web apps in React.",
   openGraph: {
     title: "Shreyas Kowndinya R — Frontend Developer & UI/UX Designer",
     description: "Figma → React. Pixel-perfect design, production-ready code.",
