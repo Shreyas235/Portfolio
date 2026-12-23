@@ -7,7 +7,7 @@ import { getDb } from "@/lib/firebase";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-2xl border border-line/25 bg-transparent px-4 py-3 text-[0.9rem] font-normal text-ink placeholder:text-ink/70 transition-colors focus:outline-none dark:placeholder:text-white/90";
+  "w-full rounded-2xl border border-line/25 bg-transparent px-4 py-3 text-[0.9rem] font-normal text-ink placeholder:text-ink/70 transition-colors focus:outline-none dark:placeholder:text-white/90 focus:placeholder:text-transparent";
 
 const label = "mb-1.5 block text-[0.85rem] font-normal text-muted";
 
@@ -29,24 +29,15 @@ export default function ContactForm() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const b = e.currentTarget.getBoundingClientRect();
     const f = formRef.current.getBoundingClientRect();
+    // Slides left and right only, staying inside the form
     const homeX = b.left - off.x;
-    const homeY = b.top - off.y;
-    let dx = b.left + b.width / 2 - e.clientX;
-    let dy = b.top + b.height / 2 - e.clientY;
-    const len = Math.hypot(dx, dy) || 1;
-    dx /= len;
-    dy /= len;
     const pad = 16;
-    const minX = f.left + pad - homeX, maxX = f.right - pad - b.width - homeX;
-    const minY = f.top + pad - homeY, maxY = f.bottom - pad - b.height - homeY;
-    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-    let nx = clamp(off.x + dx * 170, minX, maxX);
-    let ny = clamp(off.y + dy * 120, minY, maxY);
-    if (Math.hypot(nx - off.x, ny - off.y) < 40) {
-      // Cornered: jump somewhere else in the form
-      nx = minX + Math.random() * (maxX - minX);
-      ny = minY + Math.random() * (maxY - minY);
-    }
+    const minX = f.left + pad - homeX;
+    const maxX = f.right - pad - b.width - homeX;
+    const away = b.left + b.width / 2 >= e.clientX ? 1 : -1;
+    let nx = Math.min(maxX, Math.max(minX, off.x + away * 220));
+    if (Math.abs(nx - off.x) < 40) nx = off.x - minX > maxX - off.x ? minX : maxX; // cornered: go to the other end
+    const ny = 0;
     setOff({ x: nx, y: ny });
   }
 
