@@ -73,13 +73,13 @@ function Spotlight() {
         <div
           key={i}
           className="spot-tile relative overflow-hidden rounded-2xl p-[1.5px]"
-          style={{ background: "radial-gradient(200px circle at var(--x) var(--y), rgb(var(--violet)), rgb(var(--line) / 0.22) 70%)" }}
+          style={{ background: "radial-gradient(170px circle at var(--x) var(--y), rgb(var(--violet) / 0.85), rgb(var(--line) / 0.12) 75%)" }}
         >
           <div
             className="h-full w-full rounded-[14.5px] bg-bg"
             style={{
               backgroundImage:
-                "radial-gradient(180px circle at var(--x) var(--y), rgb(var(--violet) / 0.32), rgb(var(--cyan) / 0.12) 45%, transparent 75%), linear-gradient(rgb(var(--line) / 0.05), rgb(var(--line) / 0.05))",
+                "radial-gradient(220px circle at var(--x) var(--y), rgb(var(--violet) / 0.16), transparent 70%), linear-gradient(rgb(var(--line) / 0.04), rgb(var(--line) / 0.04))",
             }}
           />
         </div>
