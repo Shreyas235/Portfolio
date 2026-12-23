@@ -345,3 +345,44 @@ html.lenis body {
 .cf-pop { animation: cf-pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
 @keyframes cf-pop { from { scale: 0.5; } to { scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .cf-part { display: none; } .cf-pop { animation: none; } }
+
+/* Black-hole send animation */
+.cf-ring {
+  position: absolute; left: var(--x); top: var(--y); width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0%, rgb(var(--violet)) 38%, rgb(var(--cyan)) 72%, transparent 100%);
+  -webkit-mask: radial-gradient(circle, transparent 44%, #000 48%, #000 60%, transparent 66%);
+  mask: radial-gradient(circle, transparent 44%, #000 48%, #000 60%, transparent 66%);
+  filter: drop-shadow(0 0 14px rgb(var(--cyan) / 0.55));
+  animation: cf-ring-life 1.45s cubic-bezier(0.3, 0, 0.2, 1) both, cf-spin 0.9s linear infinite;
+}
+@keyframes cf-ring-life { 0% { scale: 0; opacity: 0; } 30% { scale: 1; opacity: 1; } 70% { scale: 1; opacity: 1; } 100% { scale: 0.1; opacity: 0; } }
+@keyframes cf-spin { to { rotate: 360deg; } }
+
+.cf-core {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); translate: -50% -50%; border-radius: 9999px; opacity: 0;
+  background: linear-gradient(90deg, rgb(var(--violet)), rgb(var(--cyan))); box-shadow: 0 0 26px rgb(var(--cyan) / 0.85);
+  animation: cf-core 1.45s cubic-bezier(0.5, 0, 0.2, 1) both, cf-dot-pulse 0.7s ease-in-out 1.45s infinite;
+}
+@keyframes cf-core { 0%, 66% { opacity: 0; width: var(--w); height: var(--h); } 67% { opacity: 1; } 92%, 100% { opacity: 1; width: 14px; height: 14px; } }
+@keyframes cf-dot-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.5; } }
+.cf-core.cf-core-burst { width: 14px; height: 14px; opacity: 1; animation: cf-flash 0.45s ease-out both; }
+@keyframes cf-flash { 0% { scale: 1; opacity: 1; } 100% { scale: 7; opacity: 0; } }
+.cf-btn-out { animation: cf-btn-out 0.01s linear 1s forwards; }
+@keyframes cf-btn-out { to { opacity: 0; } }
+
+.cf-shock { position: absolute; left: var(--x); top: var(--y); width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 9999px; border: 2px solid rgb(var(--cyan)); opacity: 0; animation: cf-shock 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes cf-shock { 0% { scale: 0; opacity: 0.95; } 100% { scale: 20; opacity: 0; } }
+.cf-bit { position: absolute; left: var(--x); top: var(--y); border-radius: 9999px; margin: -3px 0 0 -3px; box-shadow: 0 0 8px rgb(var(--cyan) / 0.7); animation: cf-bit 0.95s cubic-bezier(0.1, 0.7, 0.3, 1) both; }
+@keyframes cf-bit { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--bx), var(--by)) scale(0.1); opacity: 0; } }
+
+.cf-reveal { animation: cf-reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes cf-reveal { from { clip-path: circle(0px at var(--ox) var(--oy)); } to { clip-path: circle(1500px at var(--ox) var(--oy)); } }
+.cf-rise { animation: cf-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes cf-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cf-check { stroke-dasharray: 26; stroke-dashoffset: 26; animation: cf-draw 0.45s ease-out 0.6s forwards; }
+@keyframes cf-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cf-ring, .cf-core, .cf-shock, .cf-bit { display: none; }
+  .cf-reveal, .cf-rise, .cf-btn-out { animation: none; }
+  .cf-check { animation: none; stroke-dashoffset: 0; }
+}

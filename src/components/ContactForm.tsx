@@ -9,6 +9,36 @@ type Part = { id: number; x: number; y: number; sx: number; sy: number; tx: numb
 
 const PART_COLORS = ["#ffffff", "#ffffff", "#c4b5fd", "#67e8f9", "#8b5cf6"];
 
+// Black-hole send animation: where the button is, and which stage we are in
+type Fx = { x: number; y: number; w: number; h: number; phase: "sink" | "burst" };
+type Bit = { id: number; bx: number; by: number; size: number; color: string; delay: number };
+
+const sleep = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Keyframes that spiral an element into the point (cx, cy), shrinking and fading as it goes. */
+function spiralFrames(el: HTMLElement, cx: number, cy: number): Keyframe[] {
+  const r = el.getBoundingClientRect();
+  const sx = r.left + r.width / 2;
+  const sy = r.top + r.height / 2;
+  const vx = sx - cx;
+  const vy = sy - cy;
+  const N = 28;
+  return Array.from({ length: N + 1 }, (_, i) => {
+    const u = i / N;
+    const k = Math.pow(u, 2.2); // starts slowly, then is pulled in faster and faster
+    const a = k * Math.PI * 2.6;
+    const scale = 1 - k;
+    const px = cx + (vx * Math.cos(a) - vy * Math.sin(a)) * scale;
+    const py = cy + (vx * Math.sin(a) + vy * Math.cos(a)) * scale;
+    return {
+      offset: u,
+      transform: `translate(${px - sx}px, ${py - sy}px) rotate(${a}rad) scale(${Math.max(0.04, scale)})`,
+      opacity: u < 0.72 ? 1 : Math.max(0, 1 - (u - 0.72) / 0.28),
+    };
+  });
+}
+
 const field =
   "w-full rounded-2xl border border-line/25 bg-transparent px-4 py-3 text-[0.9rem] font-normal text-ink placeholder:text-ink/70 transition-colors focus:outline-none dark:placeholder:text-white/90 focus:placeholder:text-transparent";
 
@@ -24,6 +54,12 @@ export default function ContactForm() {
   const [pop, setPop] = useState(false); // button has just re-formed
   const [parts, setParts] = useState<Part[]>([]);
   const busy = useRef(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const sinkAnims = useRef<Animation[]>([]);
+  const [fx, setFx] = useState<Fx | null>(null);
+  const [bits, setBits] = useState<Bit[]>([]);
+  const [hold, setHold] = useState(0); // keeps the card the same height as the form it replaces
 
   const check = () => {
     const ok = formRef.current?.checkValidity() ?? false;
@@ -39,8 +75,9 @@ export default function ContactForm() {
     const form = formRef.current;
     const f = form.getBoundingClientRect();
     const row = rowRef.current?.getBoundingClientRect();
-    const area = form.parentElement?.getBoundingClientRect() ?? f;
-    const left = form.parentElement?.firstElementChild?.getBoundingClientRect(); // the text and links on the left stay clear
+    const grid = wrapRef.current?.parentElement;
+    const area = grid?.getBoundingClientRect() ?? f;
+    const left = grid?.firstElementChild?.getBoundingClientRect(); // the text and links on the left stay clear
     if (!row) return;
     const btn = e.currentTarget;
     const b = btn.getBoundingClientRect();
@@ -150,49 +187,123 @@ export default function ContactForm() {
     };
 
     // The message counts as sent if either one worked
-    const results = await Promise.allSettled([sendMail(), saveCopy()]);
-    if (results.every((r) => r.status === "rejected")) {
+    const network = Promise.allSettled([sendMail(), saveCopy()]).then((results) => !results.every((r) => r.status === "rejected"));
+    const animate = !reducedMotion();
+    const sunk = animate ? playSink() : Promise.resolve();
+
+    const [ok] = await Promise.all([network, sunk]);
+    if (!ok) {
+      sinkAnims.current.forEach((a) => a.cancel());
+      sinkAnims.current = [];
+      setFx(null);
       setStatus("error");
       return;
     }
     form.reset();
     setReady(false);
     setOff({ x: 0, y: 0 });
+    if (animate) {
+      setBits(
+        Array.from({ length: 40 }, (_, n) => {
+          const ang = (n / 40) * Math.PI * 2 + Math.random() * 0.3;
+          const dist = 110 + Math.random() * 230;
+          return {
+            id: n,
+            bx: Math.cos(ang) * dist,
+            by: Math.sin(ang) * dist * 0.75,
+            size: 4 + Math.random() * 6,
+            color: PART_COLORS[n % PART_COLORS.length],
+            delay: Math.random() * 0.06,
+          };
+        }),
+      );
+      setFx((f) => (f ? { ...f, phase: "burst" } : f));
+    }
     setStatus("sent");
+    if (animate) {
+      await sleep(1300);
+      setFx(null);
+      setBits([]);
+    }
   }
 
-  if (status === "sent") {
-    return (
-      <div role="status" className="glass rounded-3xl p-8">
-        <p className="display text-3xl font-semibold"><span className="grad">Thanks, message sent.</span></p>
-        <p className="mt-3 text-muted">I usually reply within a day. You&apos;ll hear back at the email you gave.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="btn btn-ghost mt-6">Send another</button>
-      </div>
+  /** Everything in the form spirals into the send button, which collapses to a dot. Resolves when the dot is ready. */
+  async function playSink() {
+    const wrap = wrapRef.current;
+    const btn = btnRef.current;
+    if (!wrap || !btn) return;
+    const w = wrap.getBoundingClientRect();
+    const b = btn.getBoundingClientRect();
+    const cx = b.left + b.width / 2;
+    const cy = b.top + b.height / 2;
+    setHold(w.height);
+    setFx({ x: cx - w.left, y: cy - w.top, w: b.width, h: b.height, phase: "sink" });
+    const targets = Array.from(wrap.querySelectorAll<HTMLElement>("[data-sink]"));
+    sinkAnims.current = targets.map((el, i) =>
+      el.animate(spiralFrames(el, cx, cy), { duration: 1000, delay: 60 + i * 45, easing: "linear", fill: "forwards" }),
     );
+    await sleep(1450);
   }
 
-  return (
-    <form ref={formRef} onSubmit={onSubmit} onInput={check} className="glass relative rounded-3xl p-6 sm:p-8" aria-label="Contact form">
-      <p className="font-display text-xl font-semibold"><span className="grad">Send a message</span></p>
+  const sentCard = (
+    <div
+      role="status"
+      className={`glass flex flex-col items-center justify-center rounded-3xl p-8 text-center ${fx ? "cf-reveal" : ""}`}
+      style={{ minHeight: hold || undefined, ["--ox" as string]: `${fx?.x ?? 0}px`, ["--oy" as string]: `${fx?.y ?? 0}px` }}
+    >
+      <span className="cf-rise grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan shadow-[0_0_36px_rgb(var(--violet)/0.5)]" style={{ animationDelay: "0.25s" }} aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path className="cf-check" d="m5 12.5 4.5 4.5L19 7.5" />
+        </svg>
+      </span>
+      <p className="cf-rise display mt-6 text-3xl font-semibold sm:text-4xl" style={{ animationDelay: "0.4s" }}><span className="grad">Thanks, message sent.</span></p>
+      <p className="cf-rise mt-3 max-w-sm text-muted" style={{ animationDelay: "0.55s" }}>I usually reply within a day. You&apos;ll hear back at the email you gave.</p>
+      <button type="button" onClick={() => { setStatus("idle"); setHold(0); }} className="cf-rise btn btn-ghost mt-6" style={{ animationDelay: "0.7s" }}>Send another</button>
+    </div>
+  );
+
+  const overlay = fx && (
+    <div className="pointer-events-none absolute inset-0 z-40" aria-hidden="true" style={{ ["--x" as string]: `${fx.x}px`, ["--y" as string]: `${fx.y}px`, ["--w" as string]: `${fx.w}px`, ["--h" as string]: `${fx.h}px` }}>
+      {fx.phase === "sink" ? (
+        <>
+          <span className="cf-ring" />
+          <span className="cf-core" />
+        </>
+      ) : (
+        <>
+          <span className="cf-core cf-core-burst" />
+          <span className="cf-shock" />
+          <span className="cf-shock" style={{ animationDelay: "0.12s", borderColor: "rgb(var(--violet))" }} />
+          {bits.map((b) => (
+            <i key={b.id} className="cf-bit" style={{ width: b.size, height: b.size, background: b.color, animationDelay: `${b.delay}s`, ["--bx" as string]: `${b.bx}px`, ["--by" as string]: `${b.by}px` }} />
+          ))}
+        </>
+      )}
+    </div>
+  );
+
+  const formEl = (
+    <form ref={formRef} onSubmit={onSubmit} onInput={check} className={`glass relative rounded-3xl p-6 sm:p-8 ${fx ? "pointer-events-none" : ""}`} aria-label="Contact form" aria-busy={status === "sending"}>
+      <p data-sink className="font-display text-xl font-semibold"><span className="grad">Send a message</span></p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <label className="block">
+        <label data-sink className="block">
           <span className={label}>Name</span>
           <span className="cf-box"><input name="name" required autoComplete="name" maxLength={100} className={field} placeholder="Your name" /></span>
         </label>
-        <label className="block">
+        <label data-sink className="block">
           <span className={label}>Email</span>
           <span className="cf-box"><input name="email" type="email" required autoComplete="email" maxLength={200} className={field} placeholder="you@company.com" /></span>
         </label>
-        <label className="block">
+        <label data-sink className="block">
           <span className={label}>Phone (optional)</span>
           <span className="cf-box"><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} className={field} placeholder="+91 98765 43210" /></span>
         </label>
-        <label className="block">
+        <label data-sink className="block">
           <span className={label}>Company (optional)</span>
           <span className="cf-box"><input name="company" autoComplete="organization" maxLength={100} className={field} placeholder="Where you work" /></span>
         </label>
       </div>
-      <label className="mt-4 block">
+      <label data-sink className="mt-4 block">
         <span className={label}>Message</span>
         <span className="cf-box">
           <textarea name="message" required rows={5} maxLength={5000} className={`${field} resize-y`} placeholder="Tell me about the role or project" />
@@ -203,6 +314,7 @@ export default function ContactForm() {
 
       <div ref={rowRef} className="mt-6 flex flex-wrap items-center gap-4">
         <button
+          ref={btnRef}
           type="submit"
           disabled={status === "sending"}
           onPointerEnter={dodge}
@@ -212,7 +324,7 @@ export default function ContactForm() {
             pointerEvents: gone ? "none" : undefined,
             transition: ready ? "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)" : "background-color 0.2s, color 0.2s",
           }}
-          className={`btn btn-solid relative z-30 disabled:opacity-60 ${ready ? "btn-ready" : ""} ${pop ? "cf-pop" : ""}`}
+          className={`btn btn-solid relative z-30 disabled:opacity-60 ${ready ? "btn-ready" : ""} ${pop ? "cf-pop" : ""} ${fx?.phase === "sink" ? "cf-btn-out" : ""}`}
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
@@ -245,5 +357,12 @@ export default function ContactForm() {
         />
       ))}
     </form>
+  );
+
+  return (
+    <div ref={wrapRef} className="relative">
+      {status === "sent" ? sentCard : formEl}
+      {overlay}
+    </div>
   );
 }
