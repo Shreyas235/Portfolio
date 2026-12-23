@@ -14,6 +14,7 @@ const label = "mb-1.5 block text-[0.85rem] font-normal text-muted";
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null); // the button's home row, which never moves
   const [ready, setReady] = useState(false); // name, email and message are filled in
   const [off, setOff] = useState({ x: 0, y: 0 });
 
@@ -27,15 +28,17 @@ export default function ContactForm() {
   function dodge(e: PointerEvent<HTMLButtonElement>) {
     if (ready || status === "sending" || e.pointerType !== "mouse" || !formRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const b = e.currentTarget.getBoundingClientRect();
     const f = formRef.current.getBoundingClientRect();
-    // Slides left and right only, staying inside the form
-    const homeX = b.left - off.x;
+    const row = rowRef.current?.getBoundingClientRect();
+    if (!row) return;
+    // Slides left and right only, across the whole width of the form
+    const w = e.currentTarget.offsetWidth;
     const pad = 16;
-    const minX = f.left + pad - homeX;
-    const maxX = f.right - pad - b.width - homeX;
+    const minX = f.left + pad - row.left;
+    const maxX = f.right - pad - w - row.left;
+    const b = e.currentTarget.getBoundingClientRect();
     const away = b.left + b.width / 2 >= e.clientX ? 1 : -1;
-    let nx = Math.min(maxX, Math.max(minX, off.x + away * 220));
+    let nx = Math.min(maxX, Math.max(minX, off.x + away * 260));
     if (Math.abs(nx - off.x) < 40) nx = off.x - minX > maxX - off.x ? minX : maxX; // cornered: go to the other end
     const ny = 0;
     setOff({ x: nx, y: ny });
@@ -144,14 +147,14 @@ export default function ContactForm() {
       {/* Honeypot, hidden from people and screen readers */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
+      <div ref={rowRef} className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={status === "sending"}
           onPointerEnter={dodge}
           onPointerMove={dodge}
           style={{ transform: `translate(${off.x}px, ${off.y}px)`, transition: "transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s, color 0.2s" }}
-          className="btn btn-solid disabled:opacity-60"
+          className={`btn btn-solid disabled:opacity-60 ${ready ? "btn-ready" : ""}`}
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
