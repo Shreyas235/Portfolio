@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { DragList, FlipCards, LiquidBlob, MagneticButtons, ParticleTrail, TypingTerminal } from "./LabMore";
 
 /* ---------- 1. Text scramble ---------- */
 
@@ -237,6 +238,48 @@ const experiments: Experiment[] = [
     tags: ["CSS 3D", "GSAP quickTo"],
     hint: "Move over the card",
     demo: <TiltCard />,
+  },
+  {
+    title: "Magnetic buttons",
+    text: "Each button measures its distance to the pointer on every move. Inside a 120px radius it leans toward the cursor, and gsap.quickTo keeps the pull smooth and the release springy.",
+    tags: ["GSAP quickTo", "Pointer events"],
+    hint: "Bring the cursor close",
+    demo: <MagneticButtons />,
+  },
+  {
+    title: "Particle trail",
+    text: "A canvas spawns soft glowing particles along the pointer's path, filling the gaps on fast swipes. Each one drifts and fades, and the loop pauses when the card is off screen.",
+    tags: ["Canvas", "requestAnimationFrame"],
+    hint: "Swipe across the card",
+    demo: <ParticleTrail />,
+  },
+  {
+    title: "Drag to reorder",
+    text: "Rows are positioned with transforms. While you drag one, the others slide into the gaps using a CSS transition. It also works from the keyboard: focus a row and use the arrow keys.",
+    tags: ["React state", "Pointer capture", "Keyboard"],
+    hint: "Drag a row, or use arrows",
+    demo: <DragList />,
+  },
+  {
+    title: "Liquid blob",
+    text: "Five circles chase the pointer at different speeds, then an SVG blur and a contrast filter melt them into one stretchy shape. With no pointer it drifts on its own.",
+    tags: ["SVG filters", "Lerp"],
+    hint: "Move your cursor around",
+    demo: <LiquidBlob />,
+  },
+  {
+    title: "Typing terminal",
+    text: "A small React component types itself out character by character at a slightly uneven pace, with simple keyword colors and a blinking caret, then pauses and starts again.",
+    tags: ["React", "Timers"],
+    hint: "Watch it type",
+    demo: <TypingTerminal />,
+  },
+  {
+    title: "Flip cards",
+    text: "Each card has two faces stacked in 3D space with the back rotated half a turn. Hovering rotates the pair, and a tap or click toggles it so it works on touch screens too.",
+    tags: ["CSS 3D", "Accessibility"],
+    hint: "Hover or tap a card",
+    demo: <FlipCards />,
   },
 ];
 
