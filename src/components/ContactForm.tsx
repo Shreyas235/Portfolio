@@ -5,6 +5,9 @@ import { contact, profile } from "@/data/content";
 import { getDb } from "@/lib/firebase";
 
 type Status = "idle" | "sending" | "sent" | "error";
+type Part = { id: number; x: number; y: number; sx: number; sy: number; tx: number; ty: number; size: number; color: string; delay: number };
+
+const PART_COLORS = ["#ffffff", "#ffffff", "#c4b5fd", "#67e8f9", "#8b5cf6"];
 
 const field =
   "w-full rounded-2xl border border-line/25 bg-transparent px-4 py-3 text-[0.9rem] font-normal text-ink placeholder:text-ink/70 transition-colors focus:outline-none dark:placeholder:text-white/90 focus:placeholder:text-transparent";
@@ -17,6 +20,10 @@ export default function ContactForm() {
   const rowRef = useRef<HTMLDivElement>(null); // the button's home row, which never moves
   const [ready, setReady] = useState(false); // name, email and message are filled in
   const [off, setOff] = useState({ x: 0, y: 0 });
+  const [gone, setGone] = useState(false); // button is scattered into particles
+  const [pop, setPop] = useState(false); // button has just re-formed
+  const [parts, setParts] = useState<Part[]>([]);
+  const busy = useRef(false);
 
   const check = () => {
     const ok = formRef.current?.checkValidity() ?? false;
@@ -24,24 +31,71 @@ export default function ContactForm() {
     if (ok) setOff({ x: 0, y: 0 });
   };
 
-  // Until the form is filled in, the send button slides away from the mouse
+  // Until the form is filled in, hovering the send button blows it into particles
+  // that re-form somewhere else in the contact area
   function dodge(e: PointerEvent<HTMLButtonElement>) {
-    if (ready || status === "sending" || e.pointerType !== "mouse" || !formRef.current) return;
+    if (ready || busy.current || status === "sending" || e.pointerType !== "mouse" || !formRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const f = formRef.current.getBoundingClientRect();
+    const form = formRef.current;
+    const f = form.getBoundingClientRect();
     const row = rowRef.current?.getBoundingClientRect();
+    const area = form.parentElement?.getBoundingClientRect() ?? f;
+    const left = form.parentElement?.firstElementChild?.getBoundingClientRect(); // the text and links on the left stay clear
     if (!row) return;
-    // Slides left and right only, across the whole width of the form
-    const w = e.currentTarget.offsetWidth;
-    const pad = 16;
-    const minX = f.left + pad - row.left;
-    const maxX = f.right - pad - w - row.left;
-    const b = e.currentTarget.getBoundingClientRect();
-    const away = b.left + b.width / 2 >= e.clientX ? 1 : -1;
-    let nx = Math.min(maxX, Math.max(minX, off.x + away * 260));
-    if (Math.abs(nx - off.x) < 40) nx = off.x - minX > maxX - off.x ? minX : maxX; // cornered: go to the other end
-    const ny = 0;
-    setOff({ x: nx, y: ny });
+    const btn = e.currentTarget;
+    const b = btn.getBoundingClientRect();
+    const w = btn.offsetWidth;
+    const h = btn.offsetHeight;
+    const pad = 12;
+    const L = Math.max(area.left, 0) + pad;
+    const R = Math.min(area.right, window.innerWidth) - pad - w;
+    const T = Math.max(area.top, 0) + pad;
+    const B = Math.min(area.bottom, window.innerHeight) - pad - h;
+
+    // Pick a spot away from the mouse, the old spot and the left-hand content
+    let tx = L;
+    let ty = T;
+    for (let k = 0; k < 40; k++) {
+      const x = L + Math.random() * Math.max(0, R - L);
+      const y = T + Math.random() * Math.max(0, B - T);
+      const farFromMouse = Math.hypot(x + w / 2 - e.clientX, y + h / 2 - e.clientY) > 260;
+      const farFromHere = Math.hypot(x - b.left, y - b.top) > 180;
+      const hitsLeft = left && x < left.right + 16 && x + w > left.left - 16 && y < left.bottom + 16 && y + h > left.top - 16;
+      tx = x;
+      ty = y;
+      if (farFromMouse && farFromHere && !hitsLeft) break;
+    }
+
+    busy.current = true;
+    const dx = tx - b.left;
+    const dy = ty - b.top;
+    setParts(
+      Array.from({ length: 26 }, (_, n) => {
+        const u = Math.random();
+        const v = Math.random();
+        return {
+          id: n,
+          x: b.left + u * w - f.left,
+          y: b.top + v * h - f.top,
+          sx: (Math.random() - 0.5) * 220,
+          sy: (Math.random() - 0.5) * 150,
+          tx: dx,
+          ty: dy,
+          size: 4 + Math.random() * 5,
+          color: PART_COLORS[n % PART_COLORS.length],
+          delay: Math.random() * 0.08,
+        };
+      }),
+    );
+    setGone(true);
+    window.setTimeout(() => {
+      setOff({ x: tx - row.left, y: ty - row.top });
+      setGone(false);
+      setParts([]);
+      setPop(true);
+      busy.current = false;
+      window.setTimeout(() => setPop(false), 350);
+    }, 750);
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -118,7 +172,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} onInput={check} className="glass rounded-3xl p-6 sm:p-8" aria-label="Contact form">
+    <form ref={formRef} onSubmit={onSubmit} onInput={check} className="glass relative rounded-3xl p-6 sm:p-8" aria-label="Contact form">
       <p className="font-display text-xl font-semibold"><span className="grad">Send a message</span></p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="block">
@@ -152,9 +206,13 @@ export default function ContactForm() {
           type="submit"
           disabled={status === "sending"}
           onPointerEnter={dodge}
-          onPointerMove={dodge}
-          style={{ transform: `translate(${off.x}px, ${off.y}px)`, transition: "transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s, color 0.2s" }}
-          className={`btn btn-solid disabled:opacity-60 ${ready ? "btn-ready" : ""}`}
+          style={{
+            transform: `translate(${off.x}px, ${off.y}px)`,
+            opacity: gone ? 0 : 1,
+            pointerEvents: gone ? "none" : undefined,
+            transition: ready ? "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)" : "background-color 0.2s, color 0.2s",
+          }}
+          className={`btn btn-solid relative z-30 disabled:opacity-60 ${ready ? "btn-ready" : ""} ${pop ? "cf-pop" : ""}`}
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
@@ -167,6 +225,25 @@ export default function ContactForm() {
           )}
         </p>
       </div>
+      {parts.map((p) => (
+        <i
+          key={p.id}
+          aria-hidden="true"
+          className="cf-part"
+          style={{
+            left: p.x,
+            top: p.y,
+            width: p.size,
+            height: p.size,
+            background: p.color,
+            animationDelay: `${p.delay}s`,
+            ["--sx" as string]: `${p.sx}px`,
+            ["--sy" as string]: `${p.sy}px`,
+            ["--tx" as string]: `${p.tx}px`,
+            ["--ty" as string]: `${p.ty}px`,
+          }}
+        />
+      ))}
     </form>
   );
 }

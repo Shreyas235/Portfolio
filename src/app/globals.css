@@ -334,3 +334,14 @@ html.lenis body {
 .btn.btn-solid.btn-ready { background: linear-gradient(90deg, rgb(var(--violet)), rgb(var(--cyan))); color: #fff; animation: cf-ready 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
 @keyframes cf-ready { 0% { box-shadow: 0 0 0 0 rgb(var(--cyan) / 0.7); scale: 0.94; } 60% { box-shadow: 0 0 0 14px rgb(var(--cyan) / 0); scale: 1.06; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .btn.btn-solid.btn-ready { animation: none; } }
+
+/* Send button breaks into particles and re-forms elsewhere */
+.cf-part { position: absolute; z-index: 40; border-radius: 9999px; pointer-events: none; box-shadow: 0 0 8px rgb(var(--cyan) / 0.7); animation: cf-part 0.72s cubic-bezier(0.5, 0, 0.2, 1) both; }
+@keyframes cf-part {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  32% { transform: translate(var(--sx), var(--sy)) scale(1.15); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0.6); opacity: 0.9; }
+}
+.cf-pop { animation: cf-pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes cf-pop { from { scale: 0.5; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .cf-part { display: none; } .cf-pop { animation: none; } }
