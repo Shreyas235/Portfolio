@@ -371,8 +371,8 @@ export function TypingTerminal() {
 const FLIPS = [
   { front: "React", back: "Components, hooks and state for fast interfaces.", c1: "#22d3ee", c2: "#3b82f6" },
   { front: "Figma", back: "Design systems and a clean handoff to code.", c1: "#ff7262", c2: "#a259ff" },
-  { front: "Material UI", back: "Themed, consistent and accessible components.", c1: "#38bdf8", c2: "#2563eb" },
   { front: "GSAP", back: "Scroll and motion that feels smooth.", c1: "#a3e635", c2: "#10b981" },
+  { front: "Material UI", back: "Themed, consistent and accessible components.", c1: "#818cf8", c2: "#4338ca" },
 ];
 
 export function FlipCards() {
