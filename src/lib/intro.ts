@@ -19,3 +19,8 @@ export function onIntroDone(fn: () => void) {
   subs.add(fn);
   return () => subs.delete(fn);
 }
+
+// Set when you reach the home page by clicking a link from Lab or Notes: the intro is for the first visit only
+let skip = false;
+export const skipIntro = () => { skip = true; };
+export const shouldSkipIntro = () => skip;

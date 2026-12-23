@@ -3,12 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { prefersReducedMotion } from "@/lib/gsap";
+import { skipIntro } from "@/lib/intro";
 
 // Pages that get a loading screen when you open them from somewhere else on the site
 const SECTIONS: { path: string; label: string }[] = [
   { path: "/lab", label: "Lab" },
   { path: "/notes", label: "Notes" },
 ];
+
+const HOME_LABELS: Record<string, string> = {
+  "#about": "About",
+  "#work": "Work",
+  "#experience": "Experience",
+  "#contact": "Contact",
+};
 
 const norm = (p: string) => p.replace(/\/+$/, "") || "/";
 const sectionOf = (p: string) => SECTIONS.find((s) => p === s.path || p.startsWith(`${s.path}/`));
@@ -27,13 +35,21 @@ export default function RouteLoader() {
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
 
-      const dest = sectionOf(norm(url.pathname));
       const here = sectionOf(norm(window.location.pathname));
-      if (!dest || dest.path === here?.path) return;
+      const dest = sectionOf(norm(url.pathname));
+      let label: string;
+      if (dest) {
+        if (dest.path === here?.path) return;
+        label = dest.label;
+      } else if (norm(url.pathname) === "/" && here) {
+        // Back to a part of the home page from Lab or Notes
+        label = HOME_LABELS[url.hash] ?? "Home";
+        skipIntro();
+      } else return;
 
       e.preventDefault();
       waiting.current = true;
-      setState({ show: true, label: dest.label });
+      setState({ show: true, label });
       const target = url.pathname + url.search + url.hash;
       window.setTimeout(() => router.push(target), prefersReducedMotion() ? 150 : 800);
       // Safety net: never leave the screen up if the page fails to open

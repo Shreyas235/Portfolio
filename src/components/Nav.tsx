@@ -30,6 +30,14 @@ function DownloadIcon() {
   );
 }
 
+// On the home page these are ordinary anchors (smooth scrolling). Elsewhere they navigate inside the app,
+// so the site does not reload and the intro does not play again.
+function SectionLink({ href, className, onClick, children, ...rest }: { href: string; className?: string; onClick?: () => void; children: React.ReactNode; "aria-label"?: string }) {
+  const pathname = usePathname();
+  if (pathname === "/") return <a href={href} className={className} onClick={onClick} {...rest}>{children}</a>;
+  return <Link href={href} className={className} onClick={onClick} {...rest}>{children}</Link>;
+}
+
 export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -66,18 +74,18 @@ export default function Nav() {
         className="wrap flex items-center justify-between gap-4 py-4"
       >
         <div className="flex items-center gap-4">
-          <a href="/#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
+          <SectionLink href="/#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
             {profile.initials}
-          </a>
+          </SectionLink>
           <AvailableBadge className="hidden xl:inline-flex" />
         </div>
 
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {sectionLinks.map((l) => (
-            <a key={l.href} href={l.href} className={linkClass(false)}>
+            <SectionLink key={l.href} href={l.href} className={linkClass(false)}>
               {l.label}
               <span className={underline(false)} />
-            </a>
+            </SectionLink>
           ))}
           {pageLinks.map((l) => (
             <Link key={l.href} href={l.href} className={linkClass(isActive(l.href))} aria-current={isActive(l.href) ? "page" : undefined}>
@@ -119,9 +127,9 @@ export default function Nav() {
       >
         <div className="wrap flex flex-col gap-1 pb-6">
           {sectionLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-2 text-3xl">
+            <SectionLink key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-2 text-3xl">
               {l.label}
-            </a>
+            </SectionLink>
           ))}
           {pageLinks.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="display py-2 text-3xl">

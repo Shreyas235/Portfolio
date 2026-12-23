@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { markIntroDone } from "@/lib/intro";
+import { markIntroDone, shouldSkipIntro } from "@/lib/intro";
 import { profile, workProcess } from "@/data/content";
 
 /**
@@ -22,7 +22,7 @@ export default function Preloader() {
 
   useGSAP(
     () => {
-      if (played || prefersReducedMotion()) {
+      if (played || shouldSkipIntro() || prefersReducedMotion()) {
         if (root.current) root.current.style.display = "none";
         markIntroDone();
         return;
