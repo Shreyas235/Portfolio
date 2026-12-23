@@ -369,10 +369,10 @@ export function TypingTerminal() {
 /* ---------- 10. Flip cards ---------- */
 
 const FLIPS = [
-  { front: "React", back: "Components, hooks and state for fast interfaces." },
-  { front: "Figma", back: "Design systems and a clean handoff to code." },
-  { front: "Material UI", back: "Themed, consistent and accessible components." },
-  { front: "GSAP", back: "Scroll and motion that feels smooth." },
+  { front: "React", back: "Components, hooks and state for fast interfaces.", c1: "#22d3ee", c2: "#3b82f6" },
+  { front: "Figma", back: "Design systems and a clean handoff to code.", c1: "#ff7262", c2: "#a259ff" },
+  { front: "Material UI", back: "Themed, consistent and accessible components.", c1: "#38bdf8", c2: "#2563eb" },
+  { front: "GSAP", back: "Scroll and motion that feels smooth.", c1: "#a3e635", c2: "#10b981" },
 ];
 
 export function FlipCards() {
@@ -381,6 +381,7 @@ export function FlipCards() {
     <div className="grid h-full grid-cols-2 gap-3 p-5">
       {FLIPS.map((f) => {
         const on = !!flipped[f.front];
+        const gradient = `linear-gradient(135deg, ${f.c1}, ${f.c2})`;
         return (
           <button
             key={f.front}
@@ -389,11 +390,20 @@ export function FlipCards() {
             onClick={() => setFlipped((s) => ({ ...s, [f.front]: !s[f.front] }))}
             className="group h-full w-full text-left [perspective:800px]"
           >
-            <span className={`relative block h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${on ? "[transform:rotateY(180deg)]" : ""}`}>
-              <span className="absolute inset-0 grid place-items-center rounded-2xl border border-line/20 bg-gradient-to-br from-violet/25 to-cyan/10 font-display text-xl font-semibold [backface-visibility:hidden]">
+            <span
+              className={`relative block h-full w-full rounded-2xl transition-[transform,box-shadow] duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${on ? "[transform:rotateY(180deg)]" : ""}`}
+              style={{ boxShadow: `0 14px 30px -14px ${f.c2}` }}
+            >
+              <span
+                className="absolute inset-0 grid place-items-center rounded-2xl font-display text-xl font-semibold text-white [backface-visibility:hidden] [text-shadow:0_2px_10px_rgb(0_0_0/0.28)]"
+                style={{ backgroundImage: gradient }}
+              >
                 {f.front}
               </span>
-              <span className="absolute inset-0 grid place-items-center rounded-2xl border border-violet/50 bg-bg p-4 text-center text-[0.9rem] text-muted [backface-visibility:hidden] [transform:rotateY(180deg)]">
+              <span
+                className="absolute inset-0 grid place-items-center rounded-2xl p-4 text-center text-[0.95rem] font-medium text-white [backface-visibility:hidden] [transform:rotateY(180deg)] [text-shadow:0_1px_6px_rgb(0_0_0/0.35)]"
+                style={{ backgroundImage: `linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.5)), ${gradient}`, border: `1.5px solid ${f.c1}` }}
+              >
                 {f.back}
               </span>
             </span>
