@@ -94,7 +94,7 @@ export function ParticleTrail() {
     const spawn = (x: number, y: number) => {
       const n = reduce ? 1 : 3;
       for (let i = 0; i < n; i++) {
-        parts.push({ x, y, vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2 - 0.2, life: 1, size: 2 + Math.random() * 4, hue: Math.random() > 0.5 ? 0 : 1 });
+        parts.push({ x, y, vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2 - 0.2, life: 1, size: 1.4 + Math.random() * 2.4, hue: Math.random() > 0.5 ? 0 : 1 });
       }
     };
     const move = (e: PointerEvent) => {
@@ -127,13 +127,16 @@ export function ParticleTrail() {
           p.y += p.vy;
           p.life -= 0.022;
           if (p.life <= 0) { parts.splice(i, 1); continue; }
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
+          // A solid core with a short soft edge keeps each dot crisp
+          const rad = p.size * 1.9;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
           const c = (p.hue ? cyan : violet).replace(/\s+/g, ",");
-          g.addColorStop(0, `rgba(${c},${0.55 * p.life})`);
+          g.addColorStop(0, `rgba(${c},${0.95 * p.life})`);
+          g.addColorStop(0.55, `rgba(${c},${0.75 * p.life})`);
           g.addColorStop(1, `rgba(${c},0)`);
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
           ctx.fill();
         }
         if (parts.length && visible) raf = requestAnimationFrame(tick);
