@@ -4,6 +4,7 @@ import "@fontsource-variable/onest";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import ViewTracker from "@/components/ViewTracker";
+import RouteLoader from "@/components/RouteLoader";
 import { SITE_URL } from "@/lib/site";
 
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
         <ViewTracker />
+        <RouteLoader />
       </body>
     </html>
   );

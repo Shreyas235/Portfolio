@@ -306,3 +306,8 @@ html.lenis body {
 /* Date pickers and dropdowns follow the site theme */
 .dark .adm-root input[type="date"], .dark .adm-root select { color-scheme: dark; }
 .adm-root select option { background: rgb(var(--bg)); color: rgb(var(--ink)); }
+
+/* Loading screen shown when opening Lab or Notes */
+.route-bar { animation: route-slide 1s ease-in-out infinite; }
+@keyframes route-slide { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+@media (prefers-reduced-motion: reduce) { .route-bar { animation: none; width: 100%; } }
