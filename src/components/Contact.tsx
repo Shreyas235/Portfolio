@@ -40,7 +40,7 @@ export default function Contact() {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-3">
-              <Magnetic><a href={socials.whatsapp} target="_blank" rel="noreferrer" className="btn btn-solid"><WhatsAppIcon /> Send on WhatsApp</a></Magnetic>
+              <Magnetic><a href={socials.whatsapp} target="_blank" rel="noreferrer" className="btn btn-solid btn-whatsapp"><WhatsAppIcon /> Send on WhatsApp</a></Magnetic>
               <Magnetic><a href={socials.email} className="btn btn-ghost"><MailIcon /> Send an email</a></Magnetic>
               <Magnetic><ResumeLink className="btn btn-ghost">Download resume</ResumeLink></Magnetic>
             </div>
