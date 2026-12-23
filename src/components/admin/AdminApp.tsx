@@ -23,7 +23,6 @@ import Overview from "./Overview";
 import Planner from "./Planner";
 import Notes from "./Notes";
 import Focus from "./Focus";
-import Jobs from "./Jobs";
 import ContentCalendar from "./ContentCalendar";
 import ProjectsTab from "./ProjectsTab";
 import TestimonialTab from "./TestimonialTab";
@@ -444,7 +443,7 @@ function Stats() {
 
 /* ---------- Dashboard ---------- */
 
-type Tab = "overview" | "messages" | "content" | "projects" | "testimonial" | "resume" | "stats" | "focus" | "planner" | "jobs" | "calendar" | "notes";
+type Tab = "overview" | "messages" | "content" | "projects" | "testimonial" | "resume" | "stats" | "focus" | "planner" | "calendar" | "notes";
 
 const SITE_TABS: [Tab, string][] = [
   ["overview", "Overview"],
@@ -458,7 +457,6 @@ const SITE_TABS: [Tab, string][] = [
 const WORK_TABS: [Tab, string][] = [
   ["focus", "Daily focus"],
   ["planner", "2027 planner"],
-  ["jobs", "Job tracker"],
   ["calendar", "Content calendar"],
   ["notes", "My works"],
 ];
@@ -534,7 +532,6 @@ function Dashboard() {
             {tab === "stats" && <Stats />}
             {tab === "focus" && <Focus />}
             {tab === "planner" && <Planner />}
-            {tab === "jobs" && <Jobs />}
             {tab === "calendar" && <ContentCalendar />}
             {tab === "notes" && <Notes />}
           </div>

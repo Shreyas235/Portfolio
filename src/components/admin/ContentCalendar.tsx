@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { daysFromToday, prettyDay, relativeDay } from "./dates";
+import { DatePicker, Select } from "./pickers";
 import { SaveBadge, uid, useAdminDoc } from "./useAdminDoc";
 
 type Stage = "idea" | "planned" | "shooting" | "editing" | "posted";
@@ -16,6 +17,8 @@ const STAGES: { key: Stage; label: string }[] = [
   { key: "posted", label: "Posted" },
 ];
 const PLATFORMS: Platform[] = ["Instagram", "YouTube", "Other"];
+const PLATFORM_OPTS = PLATFORMS.map((p) => ({ value: p, label: p }));
+const STAGE_OPTS = STAGES.map((s) => ({ value: s.key, label: s.label }));
 
 const field =
   "w-full rounded-xl border border-line/20 bg-transparent px-3 py-2 text-ink placeholder:text-muted/70 focus:border-violet focus:outline-none";
@@ -59,9 +62,7 @@ export default function ContentCalendar() {
               {p.date && <span className={late ? "text-violet" : ""}> · {prettyDay(p.date)} ({relativeDay(p.date).toLowerCase()})</span>}
             </p>
           </div>
-          <select value={p.stage} onChange={(e) => edit(p.id, { stage: e.target.value as Stage })} aria-label={`Stage for ${p.title}`} className={`${field} !w-auto`}>
-            {STAGES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-          </select>
+          <Select value={p.stage} options={STAGE_OPTS} onChange={(v) => edit(p.id, { stage: v })} label={`Stage for ${p.title}`} className="w-36" />
           <button type="button" className="btn btn-ghost !px-4 !py-2" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : p.id)}>{expanded ? "Close" : "Details"}</button>
         </div>
         {expanded && (
@@ -69,14 +70,12 @@ export default function ContentCalendar() {
             <label className="text-[0.9rem] text-muted sm:col-span-3">Title
               <input value={p.title} onChange={(e) => edit(p.id, { title: e.target.value })} className={`${field} mt-1`} />
             </label>
-            <label className="text-[0.9rem] text-muted">Platform
-              <select value={p.platform} onChange={(e) => edit(p.id, { platform: e.target.value as Platform })} className={`${field} mt-1`}>
-                {PLATFORMS.map((x) => <option key={x}>{x}</option>)}
-              </select>
-            </label>
-            <label className="text-[0.9rem] text-muted">Post date
-              <input type="date" value={p.date} onChange={(e) => edit(p.id, { date: e.target.value })} className={`${field} mt-1`} />
-            </label>
+            <div className="text-[0.9rem] text-muted">Platform
+              <Select value={p.platform} options={PLATFORM_OPTS} onChange={(v) => edit(p.id, { platform: v })} label="Platform" className="mt-1" />
+            </div>
+            <div className="text-[0.9rem] text-muted">Post date
+              <DatePicker value={p.date} onChange={(v) => edit(p.id, { date: v })} label="Post date" className="mt-1" />
+            </div>
             <label className="text-[0.9rem] text-muted sm:col-span-3">Notes (hook, shots, music)
               <textarea value={p.notes} onChange={(e) => edit(p.id, { notes: e.target.value })} rows={4} className={`${field} mt-1 resize-y`} />
             </label>
@@ -106,10 +105,8 @@ export default function ContentCalendar() {
         </div>
         <form onSubmit={add} className="mt-6 grid gap-2 lg:grid-cols-[1fr_9rem_10rem_auto]">
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Reel or video idea" aria-label="Title" className={field} />
-          <select value={platform} onChange={(e) => setPlatform(e.target.value as Platform)} aria-label="Platform" className={field}>
-            {PLATFORMS.map((p) => <option key={p}>{p}</option>)}
-          </select>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Post date (optional)" className={field} />
+          <Select value={platform} options={PLATFORM_OPTS} onChange={setPlatform} label="Platform" />
+          <DatePicker value={date} onChange={setDate} label="Post date (optional)" placeholder="No date" />
           <button type="submit" className="btn btn-solid !px-5 !py-2">Add</button>
         </form>
         <p className="mt-3 text-[0.9rem] text-muted">Leave the date empty to save it as an idea.</p>

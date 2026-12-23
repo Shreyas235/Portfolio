@@ -303,9 +303,10 @@ html.lenis body {
 .adm-scroll::-webkit-scrollbar-thumb:hover { opacity: 1; }
 .adm-fade { padding-block: 10px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
 
-/* Date pickers and dropdowns follow the site theme */
-.dark .adm-root input[type="date"], .dark .adm-root select { color-scheme: dark; }
-.adm-root select option { background: rgb(var(--bg)); color: rgb(var(--ink)); }
+/* Custom dropdown and calendar popovers */
+.adm-pop { animation: adm-pop 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes adm-pop { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .adm-pop { animation: none; } }
 
 /* Loading screen shown when opening Lab or Notes */
 .route-bar { animation: route-slide 1s ease-in-out infinite; }
