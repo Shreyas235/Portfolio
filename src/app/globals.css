@@ -347,27 +347,44 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) { .cf-part { display: none; } .cf-pop { animation: none; } }
 
 /* Black-hole send animation */
-.cf-ring {
-  position: absolute; left: var(--x); top: var(--y); width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 9999px;
-  background: conic-gradient(from 0deg, transparent 0%, rgb(var(--violet)) 38%, rgb(var(--cyan)) 72%, transparent 100%);
-  -webkit-mask: radial-gradient(circle, transparent 44%, #000 48%, #000 60%, transparent 66%);
-  mask: radial-gradient(circle, transparent 44%, #000 48%, #000 60%, transparent 66%);
-  filter: drop-shadow(0 0 14px rgb(var(--cyan) / 0.55));
-  animation: cf-ring-life 1.45s cubic-bezier(0.3, 0, 0.2, 1) both, cf-spin 0.9s linear infinite;
+@property --bh-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes bh-orbit { to { --bh-a: 360deg; } }
+
+.bh { position: absolute; left: var(--x); top: var(--y); width: 340px; height: 340px; margin: -170px 0 0 -170px; --s: 1; animation: bh-life 1.9s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.bh-mini { --s: 0.5; animation: bh-life-back 0.95s cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes bh-life { 0%, 10% { scale: 0; opacity: 0; } 38% { scale: var(--s); opacity: 1; } 70% { scale: var(--s); opacity: 1; } 96% { scale: calc(var(--s) * 0.06); opacity: 1; } 100% { scale: calc(var(--s) * 0.06); opacity: 0; } }
+@keyframes bh-life-back { 0% { scale: 0; opacity: 0; } 35% { scale: var(--s); opacity: 1; } 78% { scale: var(--s); opacity: 1; } 100% { scale: calc(var(--s) * 0.08); opacity: 0; } }
+
+.bh > span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 9999px; }
+.bh-halo { width: 340px; height: 340px; z-index: 0; filter: blur(12px);
+  background: radial-gradient(circle, transparent 26%, rgb(var(--violet) / 0.42) 38%, rgb(var(--cyan) / 0.14) 54%, transparent 70%); }
+.bh-lens, .bh-disk {
+  background: conic-gradient(from var(--bh-a), #fff 0deg, rgb(var(--cyan)) 55deg, rgb(var(--violet) / 0.75) 150deg, rgb(var(--violet) / 0.12) 235deg, rgb(var(--cyan) / 0.9) 315deg, #fff 360deg);
+  animation: bh-orbit 1.8s linear infinite;
 }
-@keyframes cf-ring-life { 0% { scale: 0; opacity: 0; } 30% { scale: 1; opacity: 1; } 70% { scale: 1; opacity: 1; } 100% { scale: 0.1; opacity: 0; } }
-@keyframes cf-spin { to { rotate: 360deg; } }
+.bh-lens { width: 150px; height: 150px; z-index: 1; filter: drop-shadow(0 0 8px rgb(var(--cyan) / 0.8));
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 64%, #000 77%, transparent 84%); mask: radial-gradient(circle, transparent 58%, #000 64%, #000 77%, transparent 84%); }
+.bh-disk { width: 330px; height: 330px; transform: rotate(-12deg) scaleY(0.27); filter: drop-shadow(0 0 10px rgb(var(--violet) / 0.7));
+  -webkit-mask: radial-gradient(circle, transparent 29%, #000 36%, #000 60%, transparent 69%); mask: radial-gradient(circle, transparent 29%, #000 36%, #000 60%, transparent 69%); }
+.bh-disk-back { z-index: 1; opacity: 0.8; }
+.bh-disk-front { z-index: 3; clip-path: inset(50% 0 0 0); }
+.bh-horizon { width: 84px; height: 84px; z-index: 2; background: #000; box-shadow: 0 0 24px 8px #000, 0 0 0 1.5px rgb(255 255 255 / 0.35); }
 
 .cf-core {
-  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); translate: -50% -50%; border-radius: 9999px; opacity: 0;
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); translate: -50% -50%; border-radius: 9999px; z-index: 5;
   background: linear-gradient(90deg, rgb(var(--violet)), rgb(var(--cyan))); box-shadow: 0 0 26px rgb(var(--cyan) / 0.85);
-  animation: cf-core 1.45s cubic-bezier(0.5, 0, 0.2, 1) both, cf-dot-pulse 0.7s ease-in-out 1.45s infinite;
+  animation: cf-core 1.9s cubic-bezier(0.5, 0, 0.2, 1) both, cf-dot-pulse 0.7s ease-in-out 1.9s infinite;
 }
-@keyframes cf-core { 0%, 66% { opacity: 0; width: var(--w); height: var(--h); } 67% { opacity: 1; } 92%, 100% { opacity: 1; width: 14px; height: 14px; } }
+@keyframes cf-core {
+  0% { opacity: 1; width: var(--w); height: var(--h); }
+  18%, 28% { opacity: 1; width: 14px; height: 14px; }
+  32%, 74% { opacity: 0; width: 14px; height: 14px; }
+  80%, 100% { opacity: 1; width: 14px; height: 14px; }
+}
 @keyframes cf-dot-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.5; } }
 .cf-core.cf-core-burst { width: 14px; height: 14px; opacity: 1; animation: cf-flash 0.45s ease-out both; }
 @keyframes cf-flash { 0% { scale: 1; opacity: 1; } 100% { scale: 7; opacity: 0; } }
-.cf-btn-out { animation: cf-btn-out 0.01s linear 1s forwards; }
+.cf-btn-out { animation: cf-btn-out 0.01s linear forwards; }
 @keyframes cf-btn-out { to { opacity: 0; } }
 
 .cf-shock { position: absolute; left: var(--x); top: var(--y); width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 9999px; border: 2px solid rgb(var(--cyan)); opacity: 0; animation: cf-shock 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -382,7 +399,7 @@ html.lenis body {
 .cf-check { stroke-dasharray: 26; stroke-dashoffset: 26; animation: cf-draw 0.45s ease-out 0.6s forwards; }
 @keyframes cf-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .cf-ring, .cf-core, .cf-shock, .cf-bit { display: none; }
+  .bh, .cf-core, .cf-shock, .cf-bit { display: none; }
   .cf-reveal, .cf-rise, .cf-btn-out { animation: none; }
   .cf-check { animation: none; stroke-dashoffset: 0; }
 }

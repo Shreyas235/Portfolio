@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent } from "react";
 import { contact, profile } from "@/data/content";
 import { getDb } from "@/lib/firebase";
 
@@ -10,8 +10,20 @@ type Part = { id: number; x: number; y: number; sx: number; sy: number; tx: numb
 const PART_COLORS = ["#ffffff", "#ffffff", "#c4b5fd", "#67e8f9", "#8b5cf6"];
 
 // Black-hole send animation: where the button is, and which stage we are in
-type Fx = { x: number; y: number; w: number; h: number; phase: "sink" | "burst" };
+type Fx = { x: number; y: number; w: number; h: number; phase: "sink" | "back" | "burst" };
 type Bit = { id: number; bx: number; by: number; size: number; color: string; delay: number };
+
+function BlackHole({ mini }: { mini?: boolean }) {
+  return (
+    <span className={`bh ${mini ? "bh-mini" : ""}`}>
+      <span className="bh-halo" />
+      <span className="bh-lens" />
+      <span className="bh-disk bh-disk-back" />
+      <span className="bh-horizon" />
+      <span className="bh-disk bh-disk-front" />
+    </span>
+  );
+}
 
 const sleep = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,10 +43,13 @@ function spiralFrames(el: HTMLElement, cx: number, cy: number): Keyframe[] {
     const scale = 1 - k;
     const px = cx + (vx * Math.cos(a) - vy * Math.sin(a)) * scale;
     const py = cy + (vx * Math.sin(a) + vy * Math.cos(a)) * scale;
+    // Stretched along its length and blurred as it nears the centre, like matter falling in
+    const sc = Math.max(0.04, scale);
     return {
       offset: u,
-      transform: `translate(${px - sx}px, ${py - sy}px) rotate(${a}rad) scale(${Math.max(0.04, scale)})`,
+      transform: `translate(${px - sx}px, ${py - sy}px) rotate(${a}rad) scale(${sc * (1 + k * 1.7)}, ${sc * (1 - k * 0.4)})`,
       opacity: u < 0.72 ? 1 : Math.max(0, 1 - (u - 0.72) / 0.28),
+      filter: `blur(${(k * 3.5).toFixed(2)}px) brightness(${(1 + k * 0.9).toFixed(2)})`,
     };
   });
 }
@@ -59,7 +74,21 @@ export default function ContactForm() {
   const sinkAnims = useRef<Animation[]>([]);
   const [fx, setFx] = useState<Fx | null>(null);
   const [bits, setBits] = useState<Bit[]>([]);
+  const emerge = useRef<{ x: number; y: number } | null>(null);
   const [hold, setHold] = useState(0); // keeps the card the same height as the form it replaces
+
+  // After "Send another", the new form spirals out of the point the card collapsed into
+  useLayoutEffect(() => {
+    if (status !== "idle" || !emerge.current || !wrapRef.current) return;
+    const { x, y } = emerge.current;
+    emerge.current = null;
+    wrapRef.current.querySelectorAll<HTMLElement>("[data-sink], [data-emerge]").forEach((el, i) => {
+      const frames = spiralFrames(el, x, y)
+        .map((f) => ({ ...f, offset: 1 - (f.offset as number) }))
+        .reverse();
+      el.animate(frames, { duration: 900, delay: i * 50, easing: "linear", fill: "backwards" });
+    });
+  }, [status]);
 
   const check = () => {
     const ok = formRef.current?.checkValidity() ?? false;
@@ -227,6 +256,41 @@ export default function ContactForm() {
     }
   }
 
+  /** "Send another": the thank-you card is pulled into a point, then the form blows back out of it. */
+  async function again(e: MouseEvent<HTMLButtonElement>) {
+    const wrap = wrapRef.current;
+    if (!wrap || fx) return;
+    if (reducedMotion()) {
+      setStatus("idle");
+      setHold(0);
+      return;
+    }
+    const w = wrap.getBoundingClientRect();
+    const b = e.currentTarget.getBoundingClientRect();
+    const cx = b.left + b.width / 2;
+    const cy = b.top + b.height / 2;
+    const at = { x: cx - w.left, y: cy - w.top };
+    setFx({ ...at, w: 0, h: 0, phase: "back" });
+    Array.from(wrap.querySelectorAll<HTMLElement>("[data-out]")).forEach((el, i) =>
+      el.animate(spiralFrames(el, cx, cy), { duration: 650, delay: 120 + i * 45, easing: "linear", fill: "forwards" }),
+    );
+    await sleep(1000);
+    emerge.current = { x: cx, y: cy };
+    setBits(
+      Array.from({ length: 28 }, (_, n) => {
+        const ang = (n / 28) * Math.PI * 2 + Math.random() * 0.3;
+        const dist = 90 + Math.random() * 190;
+        return { id: n, bx: Math.cos(ang) * dist, by: Math.sin(ang) * dist * 0.75, size: 4 + Math.random() * 5, color: PART_COLORS[n % PART_COLORS.length], delay: Math.random() * 0.05 };
+      }),
+    );
+    setFx({ ...at, w: 0, h: 0, phase: "burst" });
+    setStatus("idle");
+    setHold(0);
+    await sleep(1100);
+    setFx(null);
+    setBits([]);
+  }
+
   /** Everything in the form spirals into the send button, which collapses to a dot. Resolves when the dot is ready. */
   async function playSink() {
     const wrap = wrapRef.current;
@@ -240,25 +304,25 @@ export default function ContactForm() {
     setFx({ x: cx - w.left, y: cy - w.top, w: b.width, h: b.height, phase: "sink" });
     const targets = Array.from(wrap.querySelectorAll<HTMLElement>("[data-sink]"));
     sinkAnims.current = targets.map((el, i) =>
-      el.animate(spiralFrames(el, cx, cy), { duration: 1000, delay: 60 + i * 45, easing: "linear", fill: "forwards" }),
+      el.animate(spiralFrames(el, cx, cy), { duration: 1000, delay: 260 + i * 45, easing: "linear", fill: "forwards" }),
     );
-    await sleep(1450);
+    await sleep(1900);
   }
 
   const sentCard = (
     <div
       role="status"
-      className={`glass flex flex-col items-center justify-center rounded-3xl p-8 text-center ${fx ? "cf-reveal" : ""}`}
+      className={`glass flex flex-col items-center justify-center rounded-3xl p-8 text-center ${fx?.phase === "burst" ? "cf-reveal" : ""}`}
       style={{ minHeight: hold || undefined, ["--ox" as string]: `${fx?.x ?? 0}px`, ["--oy" as string]: `${fx?.y ?? 0}px` }}
     >
-      <span className="cf-rise grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan shadow-[0_0_36px_rgb(var(--violet)/0.5)]" style={{ animationDelay: "0.25s" }} aria-hidden="true">
+      <span data-out className="cf-rise grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan shadow-[0_0_36px_rgb(var(--violet)/0.5)]" style={{ animationDelay: "0.25s" }} aria-hidden="true">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
           <path className="cf-check" d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
       </span>
-      <p className="cf-rise display mt-6 text-3xl font-semibold sm:text-4xl" style={{ animationDelay: "0.4s" }}><span className="grad">Thanks, message sent.</span></p>
-      <p className="cf-rise mt-3 max-w-sm text-muted" style={{ animationDelay: "0.55s" }}>I usually reply within a day. You&apos;ll hear back at the email you gave.</p>
-      <button type="button" onClick={() => { setStatus("idle"); setHold(0); }} className="cf-rise btn btn-ghost mt-6" style={{ animationDelay: "0.7s" }}>Send another</button>
+      <p data-out className="cf-rise display mt-6 text-3xl font-semibold sm:text-4xl" style={{ animationDelay: "0.4s" }}><span className="grad">Thanks, message sent.</span></p>
+      <p data-out className="cf-rise mt-3 max-w-sm text-muted" style={{ animationDelay: "0.55s" }}>I usually reply within a day. You&apos;ll hear back at the email you gave.</p>
+      <button type="button" data-out onClick={again} className="cf-rise btn btn-ghost mt-6" style={{ animationDelay: "0.7s" }}>Send another</button>
     </div>
   );
 
@@ -266,9 +330,11 @@ export default function ContactForm() {
     <div className="pointer-events-none absolute inset-0 z-40" aria-hidden="true" style={{ ["--x" as string]: `${fx.x}px`, ["--y" as string]: `${fx.y}px`, ["--w" as string]: `${fx.w}px`, ["--h" as string]: `${fx.h}px` }}>
       {fx.phase === "sink" ? (
         <>
-          <span className="cf-ring" />
+          <BlackHole />
           <span className="cf-core" />
         </>
+      ) : fx.phase === "back" ? (
+        <BlackHole mini />
       ) : (
         <>
           <span className="cf-core cf-core-burst" />
@@ -312,7 +378,7 @@ export default function ContactForm() {
       {/* Honeypot, hidden from people and screen readers */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-      <div ref={rowRef} className="mt-6 flex flex-wrap items-center gap-4">
+      <div ref={rowRef} data-emerge className="mt-6 flex flex-wrap items-center gap-4">
         <button
           ref={btnRef}
           type="submit"
