@@ -24,16 +24,16 @@ export default function Contact() {
 
         <div className="mt-14 grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-[auto_auto] xl:justify-start">
               <div>
                 <p className="text-[0.95rem] text-muted">Email</p>
-                <a href={socials.email} className="mt-1 block break-all text-xl font-medium underline-offset-4 hover:text-violet hover:underline sm:text-2xl">
+                <a href={socials.email} className="mt-1 block whitespace-nowrap text-base font-medium underline-offset-4 hover:text-violet hover:underline sm:text-lg">
                   {profile.email}
                 </a>
               </div>
               <div>
                 <p className="text-[0.95rem] text-muted">Phone</p>
-                <a href={`tel:+${profile.phoneRaw}`} className="mt-1 block text-xl font-medium underline-offset-4 hover:text-violet hover:underline sm:text-2xl">
+                <a href={`tel:+${profile.phoneRaw}`} className="mt-1 block whitespace-nowrap text-base font-medium underline-offset-4 hover:text-violet hover:underline sm:text-lg">
                   {profile.phone}
                 </a>
               </div>
