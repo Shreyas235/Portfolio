@@ -7,7 +7,9 @@ import { getDb } from "@/lib/firebase";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-2xl border border-line/25 bg-transparent px-4 py-3 text-ink placeholder:text-ink/70 transition-colors focus:outline-none dark:placeholder:text-white";
+  "w-full rounded-2xl border border-line/25 bg-transparent px-4 py-3 text-[0.9rem] font-normal text-ink placeholder:text-ink/70 transition-colors focus:outline-none dark:placeholder:text-white/90";
+
+const label = "mb-1.5 block text-[0.85rem] font-normal text-muted";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -125,14 +127,29 @@ export default function ContactForm() {
     <form ref={formRef} onSubmit={onSubmit} onInput={check} className="glass rounded-3xl p-6 sm:p-8" aria-label="Contact form">
       <p className="font-display text-xl font-semibold"><span className="grad">Send a message</span></p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <span className="cf-box"><input name="name" required autoComplete="name" maxLength={100} className={field} placeholder="Your name" aria-label="Your name" /></span>
-        <span className="cf-box"><input name="email" type="email" required autoComplete="email" maxLength={200} className={field} placeholder="Your email" aria-label="Your email" /></span>
-        <span className="cf-box"><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} className={field} placeholder="Phone number (optional)" aria-label="Phone number (optional)" /></span>
-        <span className="cf-box"><input name="company" autoComplete="organization" maxLength={100} className={field} placeholder="Company (optional)" aria-label="Company (optional)" /></span>
+        <label className="block">
+          <span className={label}>Name</span>
+          <span className="cf-box"><input name="name" required autoComplete="name" maxLength={100} className={field} placeholder="Your name" /></span>
+        </label>
+        <label className="block">
+          <span className={label}>Email</span>
+          <span className="cf-box"><input name="email" type="email" required autoComplete="email" maxLength={200} className={field} placeholder="you@company.com" /></span>
+        </label>
+        <label className="block">
+          <span className={label}>Phone (optional)</span>
+          <span className="cf-box"><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} className={field} placeholder="+91 98765 43210" /></span>
+        </label>
+        <label className="block">
+          <span className={label}>Company (optional)</span>
+          <span className="cf-box"><input name="company" autoComplete="organization" maxLength={100} className={field} placeholder="Where you work" /></span>
+        </label>
       </div>
-      <span className="cf-box mt-4">
-        <textarea name="message" required rows={5} maxLength={5000} className={`${field} resize-y`} placeholder="Tell me about the role or project" aria-label="Message" />
-      </span>
+      <label className="mt-4 block">
+        <span className={label}>Message</span>
+        <span className="cf-box">
+          <textarea name="message" required rows={5} maxLength={5000} className={`${field} resize-y`} placeholder="Tell me about the role or project" />
+        </span>
+      </label>
       {/* Honeypot, hidden from people and screen readers */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
